@@ -608,6 +608,9 @@ header.top{position:sticky;top:0;z-index:30}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(13,16,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .mbar .btn{flex:1;padding:12px 10px;font-size:.88rem}
 @media (max-width:760px){.mbar{display:flex}}
+.ckb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;max-width:560px;margin:0 auto;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(20,26,70,.97);border:1px solid rgba(174,176,220,.25);box-shadow:0 18px 50px -20px rgba(0,0,0,.8);font-size:.86rem;line-height:1.45}
+.ckb[hidden]{display:none}.ckb p{margin:0;flex:1 1 240px}.ckb-b{display:flex;gap:8px;flex-wrap:wrap}.ckb .btn{padding:9px 16px;font-size:.84rem}
+.ck-link{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;opacity:.8}
 
 /* subpages */
 [hidden]{display:none!important}
@@ -1955,7 +1958,7 @@ section[hidden]{display:none!important}
     <p>Вы можете узнать, какие данные о вас хранятся, исправить их или отозвать согласие — напишите в Telegram. Данные будут удалены в течение 10 рабочих дней.</p>
     <h3>7. Расчёты на сайте</h3>
     <p>Бесплатные калькуляторы считают прямо в браузере: введённые даты не отправляются Оператору. Чтобы не вводить дату заново, сайт запоминает её только в вашем браузере (localStorage); удалить её можно, очистив данные сайта в браузере.</p>
-    <p><b>Cookie и аналитика.</b> Сайт не использует файлы cookie, счётчики посещаемости, рекламные пиксели и сторонние сервисы аналитики. Если они появятся, сайт заранее спросит согласие, а здесь появится описание: какие cookie, зачем и как от них отказаться.</p>
+    <p><b>Cookie и аналитика.</b> С вашего согласия сайт использует сервис веб-аналитики Яндекс Метрика (ООО «Яндекс», Россия): он сохраняет cookie и собирает обезличенные данные о посещении — страницы, источник перехода, тип устройства и браузера, примерный регион, действия на сайте (в том числе запись сеансов, при этом введённые в поля значения не записываются). Это нужно, чтобы понимать, какие разделы полезны, и улучшать сайт. Рекламные пиксели сайт не использует. Согласие спрашивается при первом визите; без него Метрика не загружается. Отозвать согласие можно кнопкой «Настройки cookie» внизу сайта или очистив cookie браузера. Данные Метрики обрабатываются по <a class="textlink" href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">политике конфиденциальности Яндекса</a>.</p>
   </div>
 </main>
 
@@ -1973,7 +1976,7 @@ section[hidden]{display:none!important}
     <div class="legal">
       <p class="ai-note">Алана — виртуальная ИИ-помощница сайта. Её ответы носят справочный характер; расчёты и разборы готовит нумеролог Светлана Деревенко.</p>
       <p>Информация на сайте носит информационно-развлекательный характер и не является медицинской, психологической, юридической или финансовой консультацией.</p>
-      <p><span class="age-mark" title="Возрастное ограничение по 436-ФЗ">18+</span> © 2026 Светлана Деревенко</p>
+      <p><span class="age-mark" title="Возрастное ограничение по 436-ФЗ">18+</span> © 2026 Светлана Деревенко · <button class="ck-link" id="ckSet" type="button">Настройки cookie</button></p>
     </div>
   </div>
 </footer>
@@ -2013,6 +2016,7 @@ section[hidden]{display:none!important}
     <button class="btn btn-primary" type="submit">Перейти к оплате</button>
   </form>
 </div>
+<div class="ckb" id="ckb" hidden role="region" aria-label="Согласие на cookie"><p>Сайт использует cookie и Яндекс Метрику, чтобы понимать, какие разделы полезны. <a class="textlink" href="#privacy">Подробнее</a></p><div class="ckb-b"><button class="btn btn-primary" id="ckYes" type="button">Хорошо</button><button class="btn btn-ghost" id="ckNo" type="button">Без аналитики</button></div></div>
 <div class="alana" id="alana">
   <section class="al-chat" id="alChat" role="dialog" aria-modal="false" aria-labelledby="alTitle" hidden>
     <header class="al-head"><img src="img/alana-face.webp" alt="" width="40" height="40"><div><b id="alTitle">Алана</b><small>ИИ-помощница Светланы Деревенко</small></div><button class="al-x" id="alX" type="button" aria-label="Закрыть чат">×</button></header>
@@ -2573,7 +2577,7 @@ section[hidden]{display:none!important}
   var KG_API='';   // адрес API на сервере, например 'https://api.kodgoda.ru' — тогда Алана отвечает через ИИ
   var KG_PASS_DATE=true, kgBirth='';
   document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm'){var d=$('bd').value,m=$('bm').value,y=$('by').value;if(d&&m&&y)kgBirth=(d.length<2?'0'+d:d)+(m.length<2?'0'+m:m)+y;}},true);
-  function tg(start){var NODATE={ask:1,start:1,calendar:1,day:1,gift:1,'cert-forecast':1,'cert-mandala':1,'mini-business':1,'mini-wedding':1,'mini-child':1,pair:1};if(KG_PASS_DATE&&kgBirth&&!NODATE[start])start=start+'__'+kgBirth;window.open('https://t.me/'+KG_BOT+'?start='+encodeURIComponent(start),'_blank','noopener');}
+  function tg(start){var NODATE={ask:1,start:1,calendar:1,day:1,gift:1,'cert-forecast':1,'cert-mandala':1,'mini-business':1,'mini-wedding':1,'mini-child':1,pair:1};if(KG_PASS_DATE&&kgBirth&&!NODATE[start])start=start+'__'+kgBirth;(window.kgGoal||Object)('to_bot',{start:start.split('__')[0]});window.open('https://t.me/'+KG_BOT+'?start='+encodeURIComponent(start),'_blank','noopener');}
 
   /* v36: ещё форматы */
   (function(){var b=document.getElementById('moreBtn'),l=document.getElementById('ladder');if(!b||!l)return;b.addEventListener('click',function(){var on=l.classList.toggle('all');b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?'Свернуть ↑':'Ещё: «Всё о паре», «Всё о деле», Мандала, сессии, парная консультация ↓';});})();
@@ -2688,7 +2692,7 @@ section[hidden]{display:none!important}
     }
     var tp=null;function typing(on){if(on){tp=document.createElement('div');tp.className='al-m al typing';tp.innerHTML='<p><i></i><i></i><i></i></p>';log.appendChild(tp);log.scrollTop=log.scrollHeight;}else if(tp){tp.remove();tp=null;}}
     function ask(q){q=(q||'').trim();if(!q||busy)return;add('me',q);busy=true;typing(true);answer(q);}
-    function openChat(){chat.hidden=false;root.classList.add('open');face.setAttribute('aria-expanded','true');hi.hidden=true;
+    function openChat(){(window.kgGoal||Object)('alana');chat.hidden=false;root.classList.add('open');face.setAttribute('aria-expanded','true');hi.hidden=true;
       if(!greeted){greeted=true;add('al','Здравствуйте! Я Алана, помощница Светланы Деревенко, нумеролога и энергопрактика. Чем я могу помочь? Можно просто написать дату рождения — посчитаю ваш 2027 год.');showChips();}
       setTimeout(function(){if(matchMedia('(hover:hover)').matches)inp.focus();},60);try{sessionStorage.setItem('kg-al-seen','1');}catch(e){}}
     function closeChat(){chat.hidden=true;root.classList.remove('open');face.setAttribute('aria-expanded','false');face.focus({preventScroll:true});}
@@ -2842,6 +2846,23 @@ section[hidden]{display:none!important}
     [bc,bm].forEach(function(b,i){b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var o=i?bc:bm;o.focus();o.click();}});});
     function fromHash(){var id=location.hash.slice(1);if(['matrix','compat','minis'].indexOf(id)>=0){kgReveal(id);[60,500,1200].forEach(function(t){setTimeout(function(){var el=$(id);if(el)el.scrollIntoView();},t);});}}
     window.addEventListener('hashchange',fromHash);fromHash();})();
+
+  // ===== v54: Яндекс Метрика (после согласия) и цели =====
+  var KG_YM=114333799;
+  function kgYm(){if(window.ym&&window.ym.a)return;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+KG_YM,'ym');
+    ym(KG_YM,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,trackHash:true});}
+  window.kgGoal=function(n,p){try{if(window.ym)ym(KG_YM,'reachGoal',n,p||{});}catch(e){}};
+  (function(){var b=$('ckb'),k='kg_ck',v=null;try{v=localStorage.getItem(k);}catch(e){}
+    document.querySelectorAll('input,textarea').forEach(function(x){x.classList.add('ym-disable-keys');});
+    function set(x){try{localStorage.setItem(k,x);}catch(e){}b.hidden=true;if(x==='y')kgYm();}
+    if(v==='y')kgYm();else if(v!=='n'&&b)setTimeout(function(){b.hidden=false;},1200);
+    if(b){$('ckYes').addEventListener('click',function(){set('y');});$('ckNo').addEventListener('click',function(){set('n');if(window.ym)location.reload();});}
+    var s=$('ckSet');if(s)s.addEventListener('click',function(){if(b)b.hidden=false;});
+  })();
+  document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm')kgGoal('calc');},true);
+  document.addEventListener('click',function(e){var o=e.target.closest('.js-order');if(o){kgGoal('order',{product:o.dataset.product||''});return;}
+    var a=e.target.closest('a[href*="t.me/"]');if(a)kgGoal('to_bot',{href:a.getAttribute('href')});},true);
+  (function(){var v=$('svVid');if(v)v.addEventListener('play',function(){kgGoal('video');},{once:true});})();
   // ===== v20: квиз =====
   (function(){var box=$('quiz');if(!box)return;
     var Q=[
