@@ -1035,6 +1035,36 @@ section[hidden]{display:none!important}
 .ladder:not(.all) .step.more{display:none}
 .fr-grid.fold>*:nth-child(n+2){display:none}
 .xtabs-sec{padding-bottom:0!important}
+.dl-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:26px auto 0}
+.dl-tab{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--deep);color:var(--star);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,transform .15s}
+.dl-tab i{font-style:normal;font-size:1.5rem}.dl-tab b{display:block;font-size:.98rem}.dl-tab small{color:var(--mist);font-size:.8rem}
+.dl-tab[aria-selected="true"]{border-color:var(--violet);background:linear-gradient(135deg,rgba(146,120,242,.22),rgba(134,205,252,.08))}
+.dl-tab:active{transform:scale(.98)}
+.dl-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;max-width:760px;margin:18px auto 0}
+.dl-form select{min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--star);font:inherit}
+.dl-lbl{width:100%;text-align:center;color:var(--mist);font-size:.85rem}
+.dl-stage{max-width:760px;margin:20px auto 0;text-align:center}
+.dl-ring{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.dl-ring span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--mist);font-family:var(--font-display,serif);font-size:1.05rem;transition:background .12s,color .12s,transform .2s,border-color .12s}
+.dl-ring span.on{background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.15)}
+.dl-ring span.hit{background:var(--sky);border-color:var(--sky);color:var(--night);transform:scale(1.3);box-shadow:0 0 24px rgba(134,205,252,.6)}
+.dl-chain{margin:12px 0 0;color:var(--mist);font-size:.92rem;min-height:1.5em}
+.dl-res{max-width:760px;margin:20px auto 0;border:1px solid var(--line);border-radius:var(--r,22px);background:var(--deep);padding:22px;display:grid;gap:14px;animation:rise-in .6s cubic-bezier(.2,.7,.2,1) backwards}
+.dl-top{display:flex;gap:16px;align-items:center}.dl-top .big{font-family:var(--font-display,serif);font-size:3.4rem;line-height:1;color:var(--sky);min-width:52px;text-align:center}
+.dl-top h3{margin:2px 0 0;font-size:1.35rem}.dl-top .eyebrow{margin:0}
+.dl-res h4{margin:4px 0 0;font-size:1rem}.dl-res p{margin:0}
+.dl-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.dl-chips li{padding:7px 12px;border-radius:999px;background:rgba(134,205,252,.12);color:var(--star);font-size:.88rem}
+.dl-hard{color:var(--mist);font-size:.92rem}
+.dl-more{text-align:center;margin:16px 0 0;color:var(--mist);font-size:.88rem}
+.dl-ex{display:grid;gap:8px}.dl-ex div{display:flex;gap:10px;align-items:baseline}.dl-ex b{white-space:nowrap}.dl-ex span{color:var(--mist);font-size:.9rem}
+.dl-move{border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,rgba(146,120,242,.2),rgba(134,205,252,.08));display:grid;gap:6px}
+.dl-move b{font-size:1rem}
+.dl-locks{display:grid;gap:10px;padding-top:4px;border-top:1px solid var(--line)}
+.dl-locks .fr-item.lock{cursor:pointer}
+.dl-cta{display:grid;gap:12px;padding:16px;border-radius:16px;border:1px solid rgba(146,120,242,.45)}
+.dl-cta p{color:var(--mist);font-size:.92rem}.dl-acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.dl-tabs{grid-template-columns:1fr}.dl-form select{flex:1 1 30%}.dl-form .btn{width:100%}.dl-res{padding:18px}.dl-ring span{width:28px;height:28px;font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){.dl-res{animation:none}.dl-ring span{transition:none}}
 .xtabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .xtab{padding-top:28px!important}
 .minis-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border:1px solid var(--line);border-radius:16px;margin-top:28px}
@@ -1200,7 +1230,7 @@ section[hidden]{display:none!important}
             <p class="hint2"><span class="stepn">2</span>Нажмите «Рассчитать» — результат появится ниже</p>
             <p class="note" id="calcNote">Сейчас показан пример для 14 марта 1987 года. Персональный год начинается в октябре: ваш 2027-й действует с октября 2026, а до Нового года ещё звучат энергии 2026-го.</p>
           </form>
-          <p class="hero-more rise d4">Ещё бесплатно: <a href="#" data-to="matrix">матрица судьбы</a> · <a href="#" data-to="compat">совместимость пары</a> · <a href="#" data-to="minis">число по ФИО</a></p>
+          <p class="hero-more rise d4">Ещё бесплатно: <a href="#" data-to="delo">кем работать и куда переехать</a> · <a href="#" data-to="matrix">матрица судьбы</a> · <a href="#" data-to="compat">совместимость пары</a> · <a href="#" data-to="minis">число по ФИО</a></p>
           <div class="hero-sign rise d4"><span>Все тексты разборов написала сама — <b>Светлана Деревенко</b>, нумеролог и энергопрактик</span></div>
         </div>
         <div class="wheel-col">
@@ -1299,7 +1329,32 @@ section[hidden]{display:none!important}
     </div>
   </section>
 
-  <section class="band tight" id="kviz">
+  <section class="band tight" id="delo" aria-label="Кем работать и где жить">
+    <div class="wrap">
+      <div class="band-head" style="text-align:center;max-width:760px;margin:0 auto">
+        <p class="eyebrow">Дело и место · бесплатно</p>
+        <h2 style="margin-top:12px">Кем вам работать и где вам будет хорошо</h2>
+        <p class="lead" style="margin:14px auto 0">Считаю по числу миссии — сумме всех цифр даты рождения. Оно показывает, с чем вы пришли в этот мир и на что можете опереться в работе и в выборе места для жизни.</p>
+      </div>
+      <div class="dl-tabs" role="tablist" aria-label="Что узнать">
+        <button class="dl-tab" role="tab" type="button" id="dlTabW" aria-selected="true" data-k="w"><i aria-hidden="true">💼</i><span><b>Кем работать</b><small>сферы, где вы в потоке</small></span></button>
+        <button class="dl-tab" role="tab" type="button" id="dlTabP" aria-selected="false" data-k="p"><i aria-hidden="true">🧭</i><span><b>Где жить и стоит ли переезжать</b><small>ваши места и переезд в 2027</small></span></button>
+      </div>
+      <form class="dl-form" id="dlForm" novalidate>
+        <span class="dl-lbl">Ваша дата рождения</span>
+        <select id="dlD" aria-label="День"></select><select id="dlM" aria-label="Месяц"></select><select id="dlY" aria-label="Год"></select>
+        <button class="btn btn-primary" type="submit" id="dlGo">Узнать</button>
+      </form>
+      <div class="dl-stage" id="dlStage" aria-live="polite">
+        <div class="dl-ring" id="dlRing" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+        <p class="dl-chain" id="dlChain">Выберите дату и нажмите «Узнать»</p>
+      </div>
+      <div class="dl-res" id="dlRes" hidden></div>
+      <p class="dl-more">Все девять чисел: <a class="textlink" href="/kem-rabotat-po-date-rozhdeniya/">кем работать</a> · <a class="textlink" href="/kuda-pereehat-po-date-rozhdeniya/">куда переехать</a></p>
+    </div>
+  </section>
+
+  <section class="band tight" id="kviz" hidden>
     <div class="wrap">
       <div class="band-head" style="text-align:center;max-width:720px;margin:0 auto 28px">
         <p class="eyebrow">Подбор за 30 секунд</p>
@@ -1988,7 +2043,7 @@ section[hidden]{display:none!important}
     <nav class="ns-list" aria-label="Разделы сайта">
       <a href="#" data-to="calc"><i>🔢</i><span><b>Узнать свой 2027 год</b><small>Бесплатно, по дате рождения</small></span></a>
       <a href="#" data-to="free"><i>📄</i><span><b>Мой бесплатный разбор</b><small>Характер, отношения, деньги</small></span></a>
-      <a href="#" data-to="kviz"><i>🧭</i><span><b>Не знаю, с чего начать</b><small>Ответьте на 1 вопрос — подскажу</small></span></a>
+      <a href="#" data-to="delo"><i>🧭</i><span><b>Кем работать и где жить</b><small>Дело, места и переезд в 2027</small></span></a>
       <a href="#" data-to="prices"><i>💳</i><span><b>Цены и как заказать</b><small>Разбор «Мой 2027» — 498 ₽</small></span></a>
       <a href="#" data-to="matrix"><i>✨</i><span><b>Матрица судьбы</b><small>Предназначение, линия отца и матери</small></span></a>
       <a href="#" data-to="compat"><i>💞</i><span><b>Совместимость пары</b><small>Две даты — число вашей пары</small></span></a>
@@ -2069,7 +2124,7 @@ section[hidden]{display:none!important}
    {t:'Пара-сила',x:'Вместе вы добиваетесь результата: карьера, деньги, статус растут быстрее.',p:'амбиции, ресурсы, решительность',g:'борьба за власть',tip:'делите ответственность и хвалите друг друга'},
    {t:'Пара-служение',x:'Вас объединяет большое и общее: помощь людям, вера, идеи больше вас двоих.',p:'великодушие, принятие, мудрость',g:'жертвенность и старые обиды',tip:'отпускайте прошлое и прощайте быстро'}
   ];
-  var PRODUCTS={report:{e:'Разбор',t:'Разбор «Мой 2027»',p:'498 ₽ · придёт в Telegram за 1–2 минуты',date:true},gift:{e:'Подарок',t:'Подарочный разбор «Мой 2027»',p:'498 ₽ · укажите дату рождения того, кому дарите',date:true},mandala:{e:'Запись',t:'«Наша Мандала 2027»',p:'Предзапись · 1 декабря, 19:00 МСК · 3 509 ₽, постоянным 3 005 ₽ · групповые практики в подарок',date:true},session:{e:'Запись',t:'Личная сессия, 60 минут',p:'3 000–5 000 ₽ · точная цена после уточнения запроса',date:true},session30:{e:'Запись',t:'Личная сессия, 30 минут',p:'1 500–3 000 ₽ · точная цена после уточнения запроса',date:true},'pack-me':{e:'Всё в одном',t:'«Всё о себе»',p:'699 ₽ · два файла придут в Telegram за 1–2 минуты',date:true},'pack-pair':{e:'Всё в одном',t:'«Всё о паре»',p:'996 ₽ · файлы придут в Telegram за 1–2 минуты',date:true},'pack-biz':{e:'Всё в одном',t:'«Всё о деле»',p:'996 ₽ · файл придёт в Telegram за 1–2 минуты',date:true},'mandala-regular':{e:'Запись',t:'«Наша Мандала 2027» — постоянным участникам',p:'3 005 ₽ · 1 декабря, 19:00 МСК',date:true},'cert-forecast':{e:'Сертификат',t:'Сертификат на индивидуальную прогностику',p:'2 699 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-money':{e:'Мини-разбор',t:'Денежный код',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-pair':{e:'Мини-разбор',t:'Число пары',p:'197 ₽ · понадобятся обе даты рождения',date:true},'mini-potential':{e:'Мини-разбор',t:'Денежный потенциал',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-fio':{e:'Мини-разбор',t:'Число по ФИО',p:'197 ₽ · укажите фамилию, имя и отчество',date:true},'mini-soul':{e:'Мини-разбор',t:'Число сознания и миссии',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-wedding':{e:'Мини-разбор',t:'Дата свадьбы',p:'197 ₽ · укажите дату регистрации',date:true},'mini-child':{e:'Мини-разбор',t:'Число ребёнка',p:'197 ₽ · укажите дату рождения ребёнка',date:true},'forecast':{e:'Заказ',t:'Индивидуальная прогностика на ваш персональный год',p:'2 499 ₽ · рассчитываю лично, файл придёт в Telegram',date:true},'cert-mandala':{e:'Сертификат',t:'Сертификат на «Нашу Мандалу 2027»',p:'3 509 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-business':{e:'Мини-разбор',t:'Число бизнеса',p:'197 ₽ · укажите название компании',date:false},'wedding-auto':{e:'Подбор',t:'Подбор даты свадьбы',p:'699 ₽ · лучшие даты для пары придут файлом сразу после оплаты',date:true},pair:{e:'Запись',t:'Парная консультация',p:'3 888 ₽ · 60 минут онлайн',date:false}};
+  var PRODUCTS={report:{e:'Разбор',t:'Разбор «Мой 2027»',p:'498 ₽ · придёт в Telegram за 1–2 минуты',date:true},gift:{e:'Подарок',t:'Подарочный разбор «Мой 2027»',p:'498 ₽ · укажите дату рождения того, кому дарите',date:true},mandala:{e:'Запись',t:'«Наша Мандала 2027»',p:'Предзапись · 1 декабря, 19:00 МСК · 3 509 ₽, постоянным 3 005 ₽ · групповые практики в подарок',date:true},session:{e:'Запись',t:'Личная сессия, 60 минут',p:'3 000–5 000 ₽ · точная цена после уточнения запроса',date:true},session30:{e:'Запись',t:'Личная сессия, 30 минут',p:'1 500–3 000 ₽ · точная цена после уточнения запроса',date:true},'pack-me':{e:'Всё в одном',t:'«Всё о себе»',p:'699 ₽ · два файла придут в Telegram за 1–2 минуты',date:true},'pack-pair':{e:'Всё в одном',t:'«Всё о паре»',p:'996 ₽ · файлы придут в Telegram за 1–2 минуты',date:true},'pack-biz':{e:'Всё в одном',t:'«Всё о деле»',p:'996 ₽ · файл придёт в Telegram за 1–2 минуты',date:true},'mandala-regular':{e:'Запись',t:'«Наша Мандала 2027» — постоянным участникам',p:'3 005 ₽ · 1 декабря, 19:00 МСК',date:true},'cert-forecast':{e:'Сертификат',t:'Сертификат на индивидуальную прогностику',p:'2 699 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-money':{e:'Мини-разбор',t:'Денежный код',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-pair':{e:'Мини-разбор',t:'Число пары',p:'197 ₽ · понадобятся обе даты рождения',date:true},'mini-potential':{e:'Мини-разбор',t:'Денежный потенциал',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-work':{e:'Мини-разбор',t:'Ваше дело',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-place':{e:'Мини-разбор',t:'Ваше место и переезд',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-fio':{e:'Мини-разбор',t:'Число по ФИО',p:'197 ₽ · укажите фамилию, имя и отчество',date:true},'mini-soul':{e:'Мини-разбор',t:'Число сознания и миссии',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-wedding':{e:'Мини-разбор',t:'Дата свадьбы',p:'197 ₽ · укажите дату регистрации',date:true},'mini-child':{e:'Мини-разбор',t:'Число ребёнка',p:'197 ₽ · укажите дату рождения ребёнка',date:true},'forecast':{e:'Заказ',t:'Индивидуальная прогностика на ваш персональный год',p:'2 499 ₽ · рассчитываю лично, файл придёт в Telegram',date:true},'cert-mandala':{e:'Сертификат',t:'Сертификат на «Нашу Мандалу 2027»',p:'3 509 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-business':{e:'Мини-разбор',t:'Число бизнеса',p:'197 ₽ · укажите название компании',date:false},'wedding-auto':{e:'Подбор',t:'Подбор даты свадьбы',p:'699 ₽ · лучшие даты для пары придут файлом сразу после оплаты',date:true},pair:{e:'Запись',t:'Парная консультация',p:'3 888 ₽ · 60 минут онлайн',date:false}};
 
   var $=function(id){return document.getElementById(id);};
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2863,6 +2918,88 @@ section[hidden]{display:none!important}
   document.addEventListener('click',function(e){var o=e.target.closest('.js-order');if(o){kgGoal('order',{product:o.dataset.product||''});return;}
     var a=e.target.closest('a[href*="t.me/"]');if(a)kgGoal('to_bot',{href:a.getAttribute('href')});},true);
   (function(){var v=$('svVid');if(v)v.addEventListener('play',function(){kgGoal('video');},{once:true});})();
+
+  // ===== v55: «Кем работать и где жить» — число миссии (космический паспорт), методика Светланы =====
+  (function(){
+    var sec=$('delo');if(!sec)return;
+    var W=[null,
+      {t:'Лидер',x:'Вы пришли вести за собой. Работа «на подхвате» вас гасит: вам нужно принимать решения и отвечать за результат.',f:['Своё дело и предпринимательство','Руководство и управление','Запуск нового: проекты, продюсирование','Организация команд и событий'],h:'вторые роли, жёсткий контроль сверху и работа «в четырёх стенах» без права решать.'},
+      {t:'Партнёр',x:'Ваша сила — в людях рядом и в интуиции. Лучшие результаты вы даёте в паре и в команде, где вас ценят.',f:['Психология и консультирование','Преподавание и наставничество','Семейное дело или работа в паре','Сопровождение клиентов, помощник руководителя'],h:'конкуренция «каждый сам за себя» и работа, где не на кого опереться.'},
+      {t:'Творец',x:'Вам нужно создавать и быть на виду. Когда в работе есть место идеям, вы горите и зажигаете других.',f:['Маркетинг, реклама, SMM','Дизайн и визуальные профессии','Тексты, блог, издательское дело','Обучение творчеству, фриланс'],h:'монотонная рутина по шаблону, куда нельзя добавить ничего своего.'},
+      {t:'Аналитик',x:'Вы видите систему там, где у других хаос. Ваша работа — порядок, цифры, логика и точность.',f:['Финансы и бухгалтерия','Право и работа с документами','Аналитика данных и IT','Исследования и экспертиза'],h:'изматывающий физический труд и хаос без правил, когда каждый день всё меняется.'},
+      {t:'Коммуникатор',x:'Вы раскрываетесь среди людей и в движении. Слово — ваш главный инструмент: вы умеете убеждать и объединять.',f:['Продажи и переговоры','Реклама, СМИ, блогинг','Туризм и путешествия','События и управление проектами'],h:'однообразная работа на одном месте и долгое сидение дома без общения.'},
+      {t:'Хранитель любви',x:'Вы создаёте красоту и тепло вокруг. Когда работа приносит людям радость, к вам приходит и достаток.',f:['Дизайн, декор, мода и стиль','Красота: уход, салоны, фотография','Праздники, флористика, гостеприимство','Общее дело с партнёром или семьёй'],h:'холодная среда «только ради прибыли», где нет красоты и тёплых отношений.'},
+      {t:'Мудрец',x:'Вы пришли разбираться в глубине и делиться знанием. Вас слушают внимательно, а ваши советы помнят надолго.',f:['Психология и консультирование','Наука и исследования','Обучение и наставничество','Практики самопознания, нумерология'],h:'шум, суета и работа, где ценят скорость, а не глубину.'},
+      {t:'Финансист',x:'Вы пришли управлять ресурсами и выходить на высокий доход. Вам важны масштаб и результат в цифрах.',f:['Бизнес и управление','Финансы и инвестиции','Недвижимость','Право и крупные проекты'],h:'работа с потолком дохода, где ваш труд недооценивают и не дают расти.'},
+      {t:'Гуманист',x:'В вас есть способности всех чисел. Вы на своём месте там, где работа приносит пользу людям и в ней есть смысл.',f:['Педагогика и наука','Социальные и благотворительные проекты','Профессии, где защищают и спасают','Культура, архивы, исследования'],h:'узкая работа без смысла, когда не видно, кому от неё становится лучше.'}];
+    var P=[null,
+      {t:'Город возможностей',x:'Вам хорошо там, где всё растёт и можно начать с нуля: большие развивающиеся города, новые районы, места с драйвом. Отдыхайте активно — с маршрутом и целью.',e:[['Казань','растущий город, где ценят инициативу'],['Шанхай','скорость, масштаб и технологии']]},
+      {t:'Тихая вода и свои люди',x:'Вам нужны спокойствие, вода и люди, на которых можно опереться. В одиночку на новом месте вам тяжелее, чем другим, — ищите сообщество.',e:[['Калининград','море, неспешный ритм, европейская тишина'],['Черногория','небольшие города у моря, где быстро появляются свои']]},
+      {t:'Живой и яркий город',x:'Вас наполняют культура, события и новые знакомства. Тихий спальный район гасит вас быстрее, чем что-либо.',e:[['Санкт-Петербург','театры, выставки, творческие пространства'],['Тбилиси','уличная жизнь, музыка, гостеприимство']]},
+      {t:'Порядок и надёжность',x:'Вам спокойно там, где всё работает по правилам: понятная инфраструктура, стабильность и предсказуемый ритм жизни.',e:[['Новосибирск','наукоград и рациональный уклад'],['Вена','порядок, точность, всё по расписанию']]},
+      {t:'Перекрёсток дорог',x:'Вам нужно движение: города, откуда легко уехать куда угодно, много людей и новых впечатлений. Переезд для вас не стресс, а топливо.',e:[['Стамбул','город на стыке двух частей света'],['Бангкок','крупный хаб Азии, жизнь не останавливается']]},
+      {t:'Уютный дом и красота',x:'Вам важно, чтобы было красиво и уютно, а рядом были близкие. Ищите место для жизни семьёй: свой дом, сад, мягкий климат.',e:[['Кисловодск','курортный уют, парки, горный воздух'],['Тоскана','дома с садами и семейный уклад']]},
+      {t:'Тишина и глубина',x:'Вы восстанавливаетесь в тишине: горы, озёра, малые города, природа. Большой шумный город забирает силы, даже если там работа.',e:[['Алтай','горы, тишина и сильная природа'],['Дилижан','лесной городок в горах Армении']]},
+      {t:'Деловая столица',x:'Вам нужен масштаб: деловые центры, где есть куда расти и где ценят результат. Там ваш доход растёт быстрее.',e:[['Москва','главный деловой центр страны'],['Абу-Даби','капитал, статус и высокий сервис']]},
+      {t:'Мир с историей',x:'Вас тянет туда, где смешаны культуры и чувствуется история. Подходят места, где можно учиться, путешествовать и делать доброе дело.',e:[['Великий Новгород','древний город с неспешным ритмом'],['Ереван','древние камни и тепло людей']]}];
+    var MV=[null,
+      'Год нового начала. Переезд поддержан, если это ваш выбор, а не бегство от старого: то, что начнёте сейчас, будет расти девять лет.',
+      'Год союзов и терпения. Переезжать в одиночку я бы не спешила, а вот вместе с партнёром или туда, где есть свои люди, — хорошее время.',
+      'Год общения и самовыражения. Отличное время съездить «на разведку» и завести знакомства на новом месте. Переезд — если за ним стоит идея.',
+      'Год фундамента. Лучше укреплять то, что есть, или готовить переезд основательно: документы, работа, жильё. Спонтанный переезд в этот год даётся тяжело.',
+      'Год перемен — самый подходящий для переезда. Энергия года сама толкает к движению: смена места, работы, страны.',
+      'Год семьи и дома. Хорошо переезжать ради близких, обустраивать новое жильё, покупать или ремонтировать дом.',
+      'Год тишины и осмысления. Время присмотреться и съездить на разведку, а окончательное решение принять ближе к концу года.',
+      'Год денег и статуса. Переезд ради карьеры, бизнеса или более высокого дохода поддержан.',
+      'Год завершения. Время отпустить то, что держит на старом месте, и закрыть дела. Новое лучше начинать в следующем году — он станет годом единицы.'];
+    var YN=[null,'Начало','Партнёрство','Самовыражение','Фундамент','Перемены','Семья и забота','Осмысление','Деньги и сила','Завершение'];
+    var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var d=$('dlD'),m=$('dlM'),y=$('dlY'),k='w',busy=false,last=null;
+    function fill(){var i,o='';for(i=1;i<=31;i++)o+='<option value="'+i+'">'+i+'</option>';d.innerHTML=o;o='';for(i=0;i<12;i++)o+='<option value="'+(i+1)+'">'+MON[i]+'</option>';m.innerHTML=o;o='';var Y=new Date().getFullYear();for(i=Y;i>=1930;i--)o+='<option value="'+i+'">'+i+'</option>';y.innerHTML=o;d.value='14';m.value='3';y.value='1987';}
+    fill();
+    function syncFromCalc(){var a=$('bd'),b=$('bm'),c=$('by');if(a&&a.value&&b.value&&c.value){d.value=String(+a.value);m.value=String(+b.value);y.value=String(+c.value);}}
+    syncFromCalc();
+    document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm')setTimeout(function(){syncFromCalc();if(last)show(false);},0);});
+    function r9(n){while(n>9)n=sum(digits(n));return n;}
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function lock(t,p){return '<div class="fr-item lock" role="button" tabindex="0" data-p="'+p+'" title="Откроется в полном разборе"><span class="ic" aria-hidden="true">🔒</span><div><b>'+t+'</b><p aria-hidden="true">Этот пункт рассчитывается лично по вашей дате рождения и откроется в полном разборе.</p></div></div>';}
+    function render(dd,mm,yy){
+      var ds=pad(dd)+pad(mm)+yy,parts=digits(ds),s=sum(parts),n=r9(s),soul=r9(dd),p27=r9(sum(digits(pad(dd)+pad(mm)+'2027'))),html;
+      var share='https://t.me/share/url?url='+encodeURIComponent('https://kodgoda.ru/#delo')+'&text=';
+      if(k==='w'){var w=W[n];
+        html='<div class="dl-top"><span class="big">'+n+'</span><div><p class="eyebrow">Число миссии · кем работать</p><h3>'+w.t+'</h3></div></div>'+
+          '<p>'+w.x+'</p><h4>Где вы в потоке</h4><ul class="dl-chips">'+w.f.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+          '<p class="dl-hard"><b>Где будет тяжело:</b> '+w.h+'</p>'+
+          '<div class="dl-locks">'+lock('Ваше точное направление: миссия '+n+' + сознание '+soul,'mini-work')+lock('Когда менять работу или просить повышения: ваши месяцы 2027','mini-work')+lock('Как поднять доход именно в вашем деле','mini-work')+lock('Что мешает реализоваться и как это обойти','mini-work')+'</div>'+
+          '<div class="dl-cta"><p>В полном разборе «Ваше дело» я соединяю два числа — миссии и сознания — и называю 3 конкретных направления, где вы раскроетесь, ваши месяцы 2027 для смены работы и что мешает доходу. PDF придёт в Telegram за 1–2 минуты.</p>'+
+          '<div class="dl-acts"><button class="btn btn-primary js-order cta-pulse" data-product="mini-work" type="button">Узнать своё дело — 197 ₽</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+share+encodeURIComponent('Посчитала по дате рождения, кем мне работать: '+w.t+'. Проверь себя:')+'">Отправить подруге</a></div></div>';
+      }else{var q=P[n];
+        html='<div class="dl-top"><span class="big">'+n+'</span><div><p class="eyebrow">Число миссии · ваше место</p><h3>'+q.t+'</h3></div></div>'+
+          '<p>'+q.x+'</p><h4>Вам подходят, например</h4><div class="dl-ex">'+q.e.map(function(x){return '<div><b>'+x[0]+'</b><span>— '+x[1]+'</span></div>';}).join('')+'</div>'+
+          '<div class="dl-move"><span class="eyebrow" style="margin:0">Переезд в 2027</span><b>Ваш персональный 2027 — '+p27+' · '+YN[p27].toLowerCase()+'</b><p>'+MV[p27]+'</p><small style="color:var(--mist)">Персональный 2027 год действует с октября 2026.</small></div>'+
+          '<div class="dl-locks">'+lock('Ещё 4 места для жизни: в России и за рубежом','mini-place')+lock('Где вам жить, а где отдыхать — по числу сознания '+soul,'mini-place')+lock('Лучшие месяцы 2027 для переезда','mini-place')+lock('Что проверить перед переездом, чтобы прижиться','mini-place')+'</div>'+
+          '<div class="dl-cta"><p>В полном разборе «Ваше место» — 6 мест для жизни под ваши числа, где отдыхать, лучшие месяцы для переезда и что учесть, чтобы прижиться на новом месте. PDF придёт в Telegram за 1–2 минуты.</p>'+
+          '<div class="dl-acts"><button class="btn btn-primary js-order cta-pulse" data-product="mini-place" type="button">Узнать своё место — 197 ₽</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+share+encodeURIComponent('Посчитала по дате рождения, где мне будет хорошо жить: '+q.t+'. Проверь себя:')+'">Отправить подруге</a></div></div>';
+      }
+      return {html:html,parts:parts,s:s,n:n};
+    }
+    function show(anim){
+      var dd=+d.value,mm=+m.value,yy=+y.value;if(!valid(dd,mm,yy)){$('dlChain').textContent='Такой даты нет — проверьте день и месяц';return;}
+      if(busy)return;try{kgBirth=pad(dd)+pad(mm)+yy;}catch(_){}var R=render(dd,mm,yy),res=$('dlRes'),ring=$('dlRing').children,ch=$('dlChain');last=true;
+      var chain=R.parts.join(' + ')+' = '+R.s+(R.s>9?' → '+chainOf(digits(R.s)).chain.join(' → '):'');
+      function done(){for(var i=0;i<9;i++)ring[i].className=(i===R.n-1?'hit':'');ch.textContent=chain;res.innerHTML=R.html;res.hidden=false;busy=false;}
+      if(!anim||reduce){done();return;}
+      busy=true;res.hidden=true;var steps=14+R.n,i=0;ch.textContent='Считаю…';
+      (function tick(){for(var j=0;j<9;j++)ring[j].className='';ring[i%9].className='on';i++;
+        if(i<steps)setTimeout(tick,45+i*6);else{done();(window.kgGoal||Object)('delo_'+k);setTimeout(function(){var r=res.getBoundingClientRect();if(r.top>innerHeight*.6)res.scrollIntoView({behavior:'smooth',block:'start'});},80);}})();
+    }
+    $('dlForm').addEventListener('submit',function(e){e.preventDefault();show(true);});
+    [$('dlTabW'),$('dlTabP')].forEach(function(b){b.addEventListener('click',function(){k=b.dataset.k;$('dlTabW').setAttribute('aria-selected',k==='w'?'true':'false');$('dlTabP').setAttribute('aria-selected',k==='p'?'true':'false');if(last)show(true);});});
+    $('dlRes').addEventListener('click',function(e){var l=e.target.closest('.fr-item.lock');if(l){var b=$('dlRes').querySelector('.js-order');if(b)b.click();}});
+    $('dlRes').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('.fr-item.lock')){e.preventDefault();var b=$('dlRes').querySelector('.js-order');if(b)b.click();}});
+    if(/^#delo-(w|p)$/.test(location.hash)){k=location.hash.slice(-1);$('dlTabW').setAttribute('aria-selected',k==='w'?'true':'false');$('dlTabP').setAttribute('aria-selected',k==='p'?'true':'false');setTimeout(function(){sec.scrollIntoView();},80);}
+  })();
   // ===== v20: квиз =====
   (function(){var box=$('quiz');if(!box)return;
     var Q=[
