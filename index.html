@@ -1035,6 +1035,8 @@ section[hidden]{display:none!important}
 .ladder:not(.all) .step.more{display:none}
 .fr-grid.fold>*:nth-child(n+2){display:none}
 .xtabs-sec{padding-bottom:0!important}
+.res-why{flex-basis:100%;margin:2px 0 0;color:var(--mist);font-size:.86rem}
+.rev-cta,.about-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}.rev-cta p{margin:0;color:var(--mist)}
 .dl-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:26px auto 0}
 .dl-tab{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--deep);color:var(--star);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,transform .15s}
 .dl-tab i{font-style:normal;font-size:1.5rem}.dl-tab b{display:block;font-size:.98rem}.dl-tab small{color:var(--mist);font-size:.8rem}
@@ -1056,6 +1058,10 @@ section[hidden]{display:none!important}
 .dl-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.dl-chips li{padding:7px 12px;border-radius:999px;background:rgba(134,205,252,.12);color:var(--star);font-size:.88rem}
 .dl-hard{color:var(--mist);font-size:.92rem}
 .dl-more{text-align:center;margin:16px 0 0;color:var(--mist);font-size:.88rem}
+.dl-shut{display:grid;gap:10px;padding:14px;border-radius:14px;border:1px dashed rgba(146,120,242,.55);cursor:pointer}
+.dl-shut b{font-size:.98rem}
+.dl-blur li{filter:blur(5px);user-select:none;pointer-events:none}
+.dl-note{color:var(--mist);font-size:.84rem;font-style:italic}
 .dl-ex{display:grid;gap:8px}.dl-ex div{display:flex;gap:10px;align-items:baseline}.dl-ex b{white-space:nowrap}.dl-ex span{color:var(--mist);font-size:.9rem}
 .dl-move{border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,rgba(146,120,242,.2),rgba(134,205,252,.08));display:grid;gap:6px}
 .dl-move b{font-size:1rem}
@@ -1214,9 +1220,9 @@ section[hidden]{display:none!important}
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-text">
-          <p class="eyebrow rise">Персональный год по дате рождения</p>
+          <p class="eyebrow rise">Ваш 2027 уже начался — с октября 2026</p>
           <h1 class="rise d1">Каким будет ваш <em>2027</em> год</h1>
-          <p class="lead rise d2">Каждый год человек проходит одну ступень девятилетнего цикла. Введите дату рождения — я покажу, какая ступень ждёт вас в 2027 году и на чём стоит сосредоточиться.</p>
+          <p class="lead rise d2">Кто-то входит в год с планом, а кто-то снова наступает на те же грабли. Введите дату рождения — за минуту покажу, какую энергию несёт вам 2027, где ваши возможности и чего лучше избегать.</p>
           <form class="calc rise d3 glow" id="calcForm" novalidate>
             <label for="bd"><span class="stepn">1</span>Выберите день, месяц и год рождения</label>
             <div class="calc-row">
@@ -1274,8 +1280,8 @@ section[hidden]{display:none!important}
           </details>
         </aside>
         <div class="res-cta">
-          <button class="btn btn-primary js-order cta-pulse" data-product="report" type="button">Полный разбор «Мой 2027» — 498 ₽</button>
-          <a class="btn btn-ghost" href="#" data-to="free">Смотреть мой разбор ↓</a>
+          <button class="btn btn-primary js-order cta-pulse" data-product="report" type="button" id="resBuy">Мой 2027 по месяцам — 498 ₽</button>
+          <a class="btn btn-ghost" href="#" data-to="free">Смотреть мой разбор ↓</a><p class="res-why">В разборе — в какие месяцы действовать, а в какие беречь силы и деньги. Файл придёт в Telegram за 1–2 минуты.</p>
         </div>
       </div>
     </div>
@@ -1299,7 +1305,7 @@ section[hidden]{display:none!important}
     <div class="wrap">
       <p class="eyebrow" id="whTag">Пример · 14.03.1987</p>
       <h2>Ваше колесо года: ноябрь 2026 — октябрь 2027</h2>
-      <p class="lead">Персональный год начинается в октябре: с октября 2026 уже действует ваш 2027 год, а до Нового года ещё звучат энергии 2026-го. Отдельно посмотрите личный год по возрасту — он меняется в день рождения. Нажмите на месяц, чтобы узнать его число.</p>
+      <p class="lead">У каждого месяца своя энергия. Кто знает её заранее, действует в нужный момент, а не наугад. Нажмите на месяц — первые четыре открыты, остальные восемь ждут вас в разборе «Мой 2027».</p>
       <div class="wh-grid">
         <div>
           <svg class="wh-svg" id="whSvg" viewBox="-210 -210 420 420" role="group" aria-label="12 месяцев: персональные числа"></svg>
@@ -1316,14 +1322,14 @@ section[hidden]{display:none!important}
   <section class="band tight" id="free">
     <div class="wrap">
       <div class="fr-head">
-        <div style="display:grid;gap:12px;min-width:0"><p class="eyebrow" id="frTag">Пример · 14.03.1987</p><h2>Ваш персональный разбор</h2><p class="lead">Я посчитала ваши числа по дате рождения. Часть разбора открыта бесплатно — остальное откроется в полном разборе «Мой 2027».</p></div>
+        <div style="display:grid;gap:12px;min-width:0"><p class="eyebrow" id="frTag">Пример · 14.03.1987</p><h2>Что ваша дата рождения говорит о вас</h2><p class="lead">Я посчитала ваши числа. Часть открыта бесплатно — проверьте, насколько это точно про вас. Самое личное — слабые места, предназначение и деньги — откроется в полном разборе.</p></div>
         <div class="fr-meter"><div class="bar"><i id="frBar" style="width:20%"></i></div><small id="frCount">Открыто 0 из 0 пунктов</small></div>
       </div>
       <div class="fr-nums" id="frNums"></div>
       <div class="fr-grid fold" id="frGrid"></div>
       <button class="more-btn" id="frMore" type="button" aria-controls="frGrid" aria-expanded="false">Показать весь бесплатный разбор ↓</button>
       <div class="fr-cta glow">
-        <div><h3>Откройте разбор целиком</h3><p id="frCtaText">Все пункты по вашей дате, прогноз на каждый месяц 2027 года и задачи — в одном файле. Придёт в Telegram за 1–2 минуты после оплаты.</p></div>
+        <div><h3>Остальное — самое важное о вас</h3><p id="frCtaText">Слабые стороны и как с ними работать, предназначение, деньги и прогноз на каждый месяц 2027 — в одном файле. Придёт в Telegram за 1–2 минуты. Не пришёл — верну деньги.</p></div>
         <div class="acts"><button class="btn btn-primary js-order cta-pulse" data-product="report" type="button">Открыть всё — 498 ₽</button></div>
       </div>
     </div>
@@ -1332,13 +1338,13 @@ section[hidden]{display:none!important}
   <section class="band tight" id="delo" aria-label="Кем работать и где жить">
     <div class="wrap">
       <div class="band-head" style="text-align:center;max-width:760px;margin:0 auto">
-        <p class="eyebrow">Дело и место · бесплатно</p>
-        <h2 style="margin-top:12px">Кем вам работать и где вам будет хорошо</h2>
-        <p class="lead" style="margin:14px auto 0">Считаю по числу миссии — сумме всех цифр даты рождения. Оно показывает, с чем вы пришли в этот мир и на что можете опереться в работе и в выборе места для жизни.</p>
+        <p class="eyebrow">Дело и место · считается бесплатно</p>
+        <h2 style="margin-top:12px">Вы точно на своём месте?</h2>
+        <p class="lead" style="margin:14px auto 0">Если работа выматывает, а город не держит, — возможно, вы живёте не в своей энергии. По дате рождения покажу, в каком деле вы раскрываетесь и где вам будет хорошо жить. И стоит ли переезжать в 2027.</p>
       </div>
       <div class="dl-tabs" role="tablist" aria-label="Что узнать">
-        <button class="dl-tab" role="tab" type="button" id="dlTabW" aria-selected="true" data-k="w"><i aria-hidden="true">💼</i><span><b>Кем работать</b><small>сферы, где вы в потоке</small></span></button>
-        <button class="dl-tab" role="tab" type="button" id="dlTabP" aria-selected="false" data-k="p"><i aria-hidden="true">🧭</i><span><b>Где жить и стоит ли переезжать</b><small>ваши места и переезд в 2027</small></span></button>
+        <button class="dl-tab" role="tab" type="button" id="dlTabW" aria-selected="true" data-k="w"><i aria-hidden="true">💼</i><span><b>Кем мне работать</b><small>дело, в котором вы раскроетесь</small></span></button>
+        <button class="dl-tab" role="tab" type="button" id="dlTabP" aria-selected="false" data-k="p"><i aria-hidden="true">🧭</i><span><b>Где мне будет хорошо</b><small>ваши места и переезд в 2027</small></span></button>
       </div>
       <form class="dl-form" id="dlForm" novalidate>
         <span class="dl-lbl">Ваша дата рождения</span>
@@ -1369,14 +1375,14 @@ section[hidden]{display:none!important}
     <div class="wrap">
       <div class="band-head">
         <p class="eyebrow">Форматы и цены</p>
-        <h2>Начните бесплатно, углубляйтесь по желанию</h2>
+        <h2>Что вы хотите понять о себе?</h2>
       </div>
-      <p class="pk-lead">Всё в одном заказе — самое выгодное: один заказ, одна оплата, все файлы придут в Telegram за 1–2 минуты.</p>
+      <p class="pk-lead">Самое выгодное — «Всё о себе»: главное о вас и ваш 2027 в одном заказе, почти вдвое дешевле, чем по отдельности. Файлы придут в Telegram за 1–2 минуты.</p>
       <div class="ladder" id="ladder">
-        <div class="step hl glow"><span class="pill">Главное</span><span class="price">699 ₽</span><h3>«Всё о себе»</h3><p>Два файла о вас: «Мой 2027» на 27 страниц и «Вы по числам» на ~21 страницу — какой вы человек, числа сознания и миссии, денежный код, денежный потенциал и три шага, число по ФИО.</p><p class="fit">По отдельности — 1 286 ₽</p><button class="btn btn-primary js-order" data-product="pack-me" type="button">Взять «Всё о себе»</button></div>
+        <div class="step hl glow"><span class="pill">Самое выгодное</span><span class="price">699 ₽</span><h3>«Всё о себе»</h3><p>Для тех, кто хочет наконец понять себя и свой год. Два файла о вас: «Мой 2027» на 27 страниц и «Вы по числам» на ~21 страницу — какой вы человек, числа сознания и миссии, денежный код, денежный потенциал и три шага, число по ФИО.</p><p class="fit">По отдельности — 1 286 ₽</p><button class="btn btn-primary js-order" data-product="pack-me" type="button">Взять «Всё о себе»</button></div>
         <div class="step more glow"><span class="pill">Для двоих</span><span class="price">996 ₽</span><h3>«Всё о паре»</h3><p>Характер каждого, что вас соединяет в быту, кто за что отвечает дома, что раздражает и как гасить ссоры, число пары, годы пары на 9 лет и 2027 по месяцам с днями для свиданий. Плюс файл про свадьбу: проверка даты или подбор лучших дат.</p><button class="btn btn-primary js-order" data-product="pack-pair" type="button">Взять «Всё о паре»</button></div>
         <div class="step more glow"><span class="pill">Для дела</span><span class="price">996 ₽</span><h3>«Всё о деле»</h3><p>~17 страниц: число названия, сферы, клиенты, продвижение и риски; вы как предприниматель — денежный код и потенциал; деловой 2027 по месяцам.</p><button class="btn btn-primary js-order" data-product="pack-biz" type="button">Взять «Всё о деле»</button></div>
-        <div class="step glow"><span class="pill">Сезон 2027</span><span class="price">498 ₽</span><h3>Разбор «Мой 2027»</h3><p>Пять ключей и двенадцать персональных месяцев в одном файле. Подарочный вариант — тоже 498 ₽.</p><button class="btn btn-ghost js-order" data-product="report" type="button">Заказать</button></div>
+        <div class="step glow"><span class="pill">Только год</span><span class="price">498 ₽</span><h3>Разбор «Мой 2027»</h3><p>Пять ключей и 12 месяцев: когда действовать, а когда беречь силы. Подарочный вариант — тоже 498 ₽.</p><button class="btn btn-ghost js-order" data-product="report" type="button">Заказать</button></div>
         <div class="step glow"><span class="pill">Лично со Светланой</span><span class="price">2 499 ₽</span><h3>Индивидуальная прогностика на ваш персональный год</h3><p>Документ готовлю сама по ФИО и дате рождения, с учётом ваших планов на 2027. Если что-то непонятно — созвонимся в удобное время, и я объясню подробнее.</p><p class="fit">Особенно полезно, если в 2027 планируете переезд, смену работы, свадьбу или своё дело.</p><details class="incl"><summary>Подробнее, что входит</summary><ul><li><b>Ваш персональный год по дате рождения</b> — какая энергия ведёт вас весь 2027.</li><li><b>9 позиций — программа на год:</b> что жизнь будет предлагать и в какой сфере.</li><li><b>Уроки года</b> — что важно усвоить и как с вас «спросят»: сделали или нет.</li><li><b>Плюсовые и минусовые стороны</b> — где год поддержит, а где ждут ловушки и как их обойти.</li><li><b>С учётом ваших планов</b> — переезд, работа, отношения, своё дело.</li><li><b>Созвон с пояснениями</b> — если что-то в документе непонятно, договоримся о времени и я раскрою подробнее.</li></ul><p class="fine">Документ я готовлю сама, а не программа. Нужны ФИО и дата рождения.</p></details><button class="btn btn-ghost js-order" data-product="forecast" type="button">Заказать</button></div>
         <div class="step more glow"><span class="pill">1 декабря · до 6 человек</span><span class="price">3 509 ₽</span><h3>«Наша Мандала 2027»</h3><p>Онлайн-встреча 1 декабря в 19:00 по Москве: чертим мандалу вашего года и разбираем каждого по 9 позициям. Постоянным участникам — 3 005 ₽.</p><details class="incl"><summary>Подробнее, что входит</summary><ul><li><b>Заранее</b> присылаем 2 экземпляра мандалы для печати и список, что подготовить.</li><li><b>Разбор по 9 позициям</b> по дате рождения: программа на год, что уже усвоено, как пройти каждую позицию, какие ловушки ждут, кто поможет вырулить ситуацию.</li><li><b>Группа до 6 человек</b> — разбираем каждого.</li><li><b>В подарок</b> — групповые практики «Встреча с высшим Я», «Погружение в себя» и общая медитация на 2027.</li></ul><a class="textlink" href="#mandala">Всё о встрече →</a></details><button class="btn btn-ghost js-order" data-product="mandala" type="button">Предзапись</button></div>
         <div class="step more glow"><span class="price">3 000–5 000 ₽</span><h3>Личная сессия, 60 минут</h3><p>По вашему запросу. Владею многими практиками: медитация погружения в себя и в своё «Я», родовые программы, «Крылья Рода», предназначение, матрица судьбы. Если запросу нужна более глубокая работа — предложу программу.</p><details class="incl"><summary>Подробнее, что входит</summary><ul><li><b>Медитация погружения в себя</b> — услышать себя и своё «Я», понять, чего вы на самом деле хотите.</li><li><b>Родовые программы</b> — какие сценарии семьи повторяются в вашей жизни и как с ними работать.</li><li><b>«Крылья Рода»</b> — практика опоры на силу своего рода.</li><li><b>Предназначение</b> — ваши задачи и таланты по дате рождения.</li><li><b>Матрица судьбы</b> — подробный разбор ваших 22 энергий, линии отца и линии матери.</li><li>И другие практики — подберу под ваш запрос.</li></ul><p class="fine">Как проходит: вы оставляете заявку, я пишу в Telegram, уточняю запрос, называю точную цену и время. Встреча онлайн.</p></details><p class="fine">Точная цена — после уточнения запроса</p><button class="btn btn-ghost js-order" data-product="session" type="button">Записаться</button></div>
@@ -1429,8 +1435,8 @@ section[hidden]{display:none!important}
     <div class="wrap report">
       <div style="min-width:0">
         <p class="eyebrow">Разбор «Мой 2027»</p>
-        <h2 style="margin-top:14px">Пять ключей и двенадцать месяцев вашего года</h2>
-        <p class="lead" style="margin-top:16px">Индивидуальный разбор по дате рождения, около 27 страниц: по странице на каждый месяц с вашим календарём дней. Пишу его так же, как разбираю клиентов на консультации: тепло, по делу, с конкретными задачами на год.</p>
+        <h2 style="margin-top:14px">Год, в котором вы знаете, когда действовать</h2>
+        <p class="lead" style="margin-top:16px">Около 27 страниц о вашем 2027: пять ключей — главная задача, потенциал, деньги, отношения, реализация — и по странице на каждый месяц с календарём ваших дней. Пишу так же, как разбираю клиентов на консультации: тепло, по делу, с конкретными задачами.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
           <button class="btn btn-primary js-order" data-product="report" type="button">Заказать разбор — 498 ₽</button>
           <button class="btn btn-ghost js-order" data-product="gift" type="button">Подарить близкому — 498 ₽</button>
@@ -1505,7 +1511,7 @@ section[hidden]{display:none!important}
       <div style="display:grid;gap:18px;min-width:0">
         <p class="eyebrow">Открыта предзапись · онлайн-встреча 1 декабря 2026, 19:00 МСК · 8-й год подряд</p>
         <h2>«Наша Мандала 2027»</h2>
-        <p class="lead">Раз в год мы собираемся онлайн, и каждый своими руками чертит мандалу своего года. Это не просто красивый рисунок, а инструмент самопознания: в каждый треугольник, ромб и круг ложится число из вашей даты рождения, а цвет вы выбираете сами.</p>
+        <p class="lead">Хотите войти в 2027 с ясной картой года, а не с тревогой? Раз в год мы собираемся онлайн, и каждый своими руками чертит мандалу своего года. Группа — не больше 6 человек, запись закрывается, когда группа набрана. Это не просто красивый рисунок, а инструмент самопознания: в каждый треугольник, ромб и круг ложится число из вашей даты рождения, а цвет вы выбираете сами.</p>
         <details class="m-more"><summary>Как проходит встреча и что вы получите</summary><p class="lead">Рисование — своего рода ритуал: помогает углубиться в себя, а в группе — увидеть состояние друг друга и получить обратную связь. Готовая мандала остаётся с вами талисманом на весь год.</p>
         <ol class="m-steps"><li><b>Заранее</b> мы с Мариной Пирог присылаем каждому два экземпляра мандалы — их нужно распечатать — и подсказываем, что ещё подготовить, например цветные карандаши.</li><li><b>На встрече</b> вы чертите мандалу, а мы разбираем ваш год по дате рождения по 9 позициям:<ul class="m-sub"><li><b>Программа на год</b> — что жизнь будет предлагать вам в 2027;</li><li><b>Что уже усвоено</b> — какие уроки пройдены и на что можно опереться;</li><li><b>Как пройти каждую позицию</b> — что делать, чтобы год сложился;</li><li><b>Ловушки года</b> — что бывает, если позиция не проходится, и чего избегать;</li><li><b>Кто поможет</b> — люди и обстоятельства, которые помогут вырулить ситуацию.</li></ul></li><li><b>В подарок</b> — групповые практики:<ul class="m-sub"><li><b>«Встреча с высшим Я»</b> — медитация-путешествие: в тишине и под голос ведущей вы обращаетесь к своей мудрой части и задаёте ей главный вопрос года;</li><li><b>«Погружение в себя»</b> — спокойная практика остановки: замедлиться, услышать свои желания и понять, что по-настоящему важно в 2027;</li><li><b>Групповая медитация</b> — каждый формулирует, с чем входит в 2027, а группа поддерживает это намерение.</li></ul></li></ol>
         <p class="m-six"><b>В группе не больше 6 человек</b> — так мы успеваем разобрать каждого.</p>
@@ -1550,6 +1556,7 @@ section[hidden]{display:none!important}
           <footer><span class="av">А</span><span><b>Алла</b>участница Мандалы 2024</span></footer>
         </figure>
       </div>
+      <div class="rev-cta"><p>Следующая Мандала — 1 декабря 2026, 19:00 МСК. Группа до 6 человек.</p><button class="btn btn-primary js-order" data-product="mandala" type="button">Записаться на Мандалу — 3 509 ₽</button></div>
     </div>
   </section>
 
@@ -1571,6 +1578,7 @@ section[hidden]{display:none!important}
           <li>Клуб «Женская философия»<span>139 участниц в Telegram</span></li>
         </ul>
         <p class="quote">«Звёзды склоняют, но не обязывают».</p>
+        <div class="about-cta"><button class="btn btn-primary js-order" data-product="session" type="button">Разобрать мой запрос лично</button><button class="btn btn-ghost js-ask" type="button">Задать вопрос Светлане</button></div>
       </div>
     </div>
   </section>
@@ -1592,7 +1600,7 @@ section[hidden]{display:none!important}
     <div class="wrap compat">
       <div style="display:grid;gap:18px;min-width:0">
         <p class="eyebrow">Совместимость по дате рождения</p>
-        <h2>Что вас объединяет как пару</h2>
+        <h2>Что держит вашу пару вместе — и где вы спотыкаетесь</h2>
         <p class="lead">Введите две даты рождения. Я посчитаю число миссии каждого и число вашей пары — одну из главных тем вашего союза. Роли в паре, кризисные годы и прогноз на 2027 — в полном разборе пары.</p>
         <form class="calc" id="pairForm" novalidate style="max-width:none">
           <div class="pair">
@@ -1756,8 +1764,8 @@ section[hidden]{display:none!important}
   <section class="final">
     <div class="wrap">
       <div style="display:grid;gap:10px;min-width:0">
-        <h2>Узнайте, каким будет ваш 2027 год</h2>
-        <p class="lead">Расчёт по дате рождения — бесплатно, за минуту. Полный разбор «Мой 2027» придёт в Telegram за 1–2 минуты.</p>
+        <h2>2027 уже идёт. Проживите его по своему плану</h2>
+        <p class="lead">Бесплатный расчёт — за минуту. Полный разбор «Мой 2027» с месяцами и задачами придёт в Telegram за 1–2 минуты. Не пришёл — верну деньги.</p>
       </div>
       <div class="final-acts"><a class="btn btn-primary" href="#" data-to="calc">Рассчитать бесплатно</a><button class="btn btn-ghost js-order" data-product="report" type="button">Полный разбор — 498 ₽</button></div>
     </div>
@@ -2124,7 +2132,7 @@ section[hidden]{display:none!important}
    {t:'Пара-сила',x:'Вместе вы добиваетесь результата: карьера, деньги, статус растут быстрее.',p:'амбиции, ресурсы, решительность',g:'борьба за власть',tip:'делите ответственность и хвалите друг друга'},
    {t:'Пара-служение',x:'Вас объединяет большое и общее: помощь людям, вера, идеи больше вас двоих.',p:'великодушие, принятие, мудрость',g:'жертвенность и старые обиды',tip:'отпускайте прошлое и прощайте быстро'}
   ];
-  var PRODUCTS={report:{e:'Разбор',t:'Разбор «Мой 2027»',p:'498 ₽ · придёт в Telegram за 1–2 минуты',date:true},gift:{e:'Подарок',t:'Подарочный разбор «Мой 2027»',p:'498 ₽ · укажите дату рождения того, кому дарите',date:true},mandala:{e:'Запись',t:'«Наша Мандала 2027»',p:'Предзапись · 1 декабря, 19:00 МСК · 3 509 ₽, постоянным 3 005 ₽ · групповые практики в подарок',date:true},session:{e:'Запись',t:'Личная сессия, 60 минут',p:'3 000–5 000 ₽ · точная цена после уточнения запроса',date:true},session30:{e:'Запись',t:'Личная сессия, 30 минут',p:'1 500–3 000 ₽ · точная цена после уточнения запроса',date:true},'pack-me':{e:'Всё в одном',t:'«Всё о себе»',p:'699 ₽ · два файла придут в Telegram за 1–2 минуты',date:true},'pack-pair':{e:'Всё в одном',t:'«Всё о паре»',p:'996 ₽ · файлы придут в Telegram за 1–2 минуты',date:true},'pack-biz':{e:'Всё в одном',t:'«Всё о деле»',p:'996 ₽ · файл придёт в Telegram за 1–2 минуты',date:true},'mandala-regular':{e:'Запись',t:'«Наша Мандала 2027» — постоянным участникам',p:'3 005 ₽ · 1 декабря, 19:00 МСК',date:true},'cert-forecast':{e:'Сертификат',t:'Сертификат на индивидуальную прогностику',p:'2 699 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-money':{e:'Мини-разбор',t:'Денежный код',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-pair':{e:'Мини-разбор',t:'Число пары',p:'197 ₽ · понадобятся обе даты рождения',date:true},'mini-potential':{e:'Мини-разбор',t:'Денежный потенциал',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-work':{e:'Мини-разбор',t:'Ваше дело',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-place':{e:'Мини-разбор',t:'Ваше место и переезд',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-fio':{e:'Мини-разбор',t:'Число по ФИО',p:'197 ₽ · укажите фамилию, имя и отчество',date:true},'mini-soul':{e:'Мини-разбор',t:'Число сознания и миссии',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-wedding':{e:'Мини-разбор',t:'Дата свадьбы',p:'197 ₽ · укажите дату регистрации',date:true},'mini-child':{e:'Мини-разбор',t:'Число ребёнка',p:'197 ₽ · укажите дату рождения ребёнка',date:true},'forecast':{e:'Заказ',t:'Индивидуальная прогностика на ваш персональный год',p:'2 499 ₽ · рассчитываю лично, файл придёт в Telegram',date:true},'cert-mandala':{e:'Сертификат',t:'Сертификат на «Нашу Мандалу 2027»',p:'3 509 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-business':{e:'Мини-разбор',t:'Число бизнеса',p:'197 ₽ · укажите название компании',date:false},'wedding-auto':{e:'Подбор',t:'Подбор даты свадьбы',p:'699 ₽ · лучшие даты для пары придут файлом сразу после оплаты',date:true},pair:{e:'Запись',t:'Парная консультация',p:'3 888 ₽ · 60 минут онлайн',date:false}};
+  var PRODUCTS={report:{e:'Разбор',t:'Разбор «Мой 2027»',p:'498 ₽ · придёт в Telegram за 1–2 минуты',date:true},gift:{e:'Подарок',t:'Подарочный разбор «Мой 2027»',p:'498 ₽ · укажите дату рождения того, кому дарите',date:true},mandala:{e:'Запись',t:'«Наша Мандала 2027»',p:'Предзапись · 1 декабря, 19:00 МСК · 3 509 ₽, постоянным 3 005 ₽ · групповые практики в подарок',date:true},session:{e:'Запись',t:'Личная сессия, 60 минут',p:'3 000–5 000 ₽ · точная цена после уточнения запроса',date:true},session30:{e:'Запись',t:'Личная сессия, 30 минут',p:'1 500–3 000 ₽ · точная цена после уточнения запроса',date:true},'pack-me':{e:'Всё в одном',t:'«Всё о себе»',p:'699 ₽ · два файла придут в Telegram за 1–2 минуты',date:true},'pack-pair':{e:'Всё в одном',t:'«Всё о паре»',p:'996 ₽ · файлы придут в Telegram за 1–2 минуты',date:true},'pack-biz':{e:'Всё в одном',t:'«Всё о деле»',p:'996 ₽ · файл придёт в Telegram за 1–2 минуты',date:true},'mandala-regular':{e:'Запись',t:'«Наша Мандала 2027» — постоянным участникам',p:'3 005 ₽ · 1 декабря, 19:00 МСК',date:true},'cert-forecast':{e:'Сертификат',t:'Сертификат на индивидуальную прогностику',p:'2 699 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-money':{e:'Мини-разбор',t:'Денежный код',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-pair':{e:'Мини-разбор',t:'Число пары',p:'197 ₽ · понадобятся обе даты рождения',date:true},'mini-potential':{e:'Мини-разбор',t:'Денежный потенциал',p:'197 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-work':{e:'Разбор',t:'Ваше дело',p:'450 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-place':{e:'Разбор',t:'Ваше место и переезд',p:'450 ₽ · PDF придёт в Telegram за 1–2 минуты',date:true},'mini-fio':{e:'Мини-разбор',t:'Число по ФИО',p:'197 ₽ · укажите фамилию, имя и отчество',date:true},'mini-soul':{e:'Мини-разбор',t:'Число сознания и миссии',p:'197 ₽ · придёт в Telegram за 1–2 минуты',date:true},'mini-wedding':{e:'Мини-разбор',t:'Дата свадьбы',p:'197 ₽ · укажите дату регистрации',date:true},'mini-child':{e:'Мини-разбор',t:'Число ребёнка',p:'197 ₽ · укажите дату рождения ребёнка',date:true},'forecast':{e:'Заказ',t:'Индивидуальная прогностика на ваш персональный год',p:'2 499 ₽ · рассчитываю лично, файл придёт в Telegram',date:true},'cert-mandala':{e:'Сертификат',t:'Сертификат на «Нашу Мандалу 2027»',p:'3 509 ₽ · придёт в Telegram сразу после оплаты',date:false},'mini-business':{e:'Мини-разбор',t:'Число бизнеса',p:'197 ₽ · укажите название компании',date:false},'wedding-auto':{e:'Подбор',t:'Подбор даты свадьбы',p:'699 ₽ · лучшие даты для пары придут файлом сразу после оплаты',date:true},pair:{e:'Запись',t:'Парная консультация',p:'3 888 ₽ · 60 минут онлайн',date:false}};
 
   var $=function(id){return document.getElementById(id);};
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2201,7 +2209,7 @@ section[hidden]{display:none!important}
     var rn=$('resNum');rn.textContent=n;rn.classList.remove('flash');void rn.offsetWidth;rn.classList.add('flash');$('resTitle').textContent=d.name;$('resText').textContent=d.text;
     $('resFocus').textContent=d.focus;$('resHelp').textContent=d.help;$('resAvoid').textContent=d.avoid;
     $('resTag').textContent=tag;$('resMore').href='#god-'+n;
-    (function(){var wn=$('wcNum');if(!wn)return;wn.textContent=n;$('wcN').textContent=n;$('wcName').textContent=d.name;var ex=/Пример/i.test(tag);$('wcTag').textContent=ex?'Пример: 14 марта 1987':'Ваша дата рождения';$('wheelCap').classList.toggle('mine',!ex);$('wcHint').textContent=ex?'Введите свою дату — круг покажет вашу ступень.':'Ниже — что значит ваша ступень и на чём сосредоточиться.';})();$('resMore').textContent='Подробнее о годе '+n+' →';
+    (function(){var wn=$('wcNum');if(!wn)return;wn.textContent=n;$('wcN').textContent=n;$('wcName').textContent=d.name;var ex=/Пример/i.test(tag);$('wcTag').textContent=ex?'Пример: 14 марта 1987':'Ваша дата рождения';$('wheelCap').classList.toggle('mine',!ex);$('wcHint').textContent=ex?'Введите свою дату — круг покажет вашу ступень.':'Ниже — что значит ваша ступень и на чём сосредоточиться.';})();$('resMore').textContent='Подробнее о годе '+n+' →';(function(){var b=$('resBuy');if(b)b.textContent='Ваш год «'+d.name+'» по месяцам — 498 ₽';})();
     var html=res.parts.join(' + ')+' = <span>'+res.chain[0]+'</span>';
     for(var j=1;j<res.chain.length;j++){html+=' → '+digits(res.chain[j-1]).join(' + ')+' = <span>'+res.chain[j]+'</span>';}
     $('resMath').innerHTML=html;
@@ -2491,7 +2499,7 @@ section[hidden]{display:none!important}
         '<div class="wh-arrow" style="border-top:1px solid var(--line);padding-top:10px">Отдельно — <b style="color:var(--star)">личный год по возрасту</b></div>'+
         '<div class="wh-arrow"><i>'+st.now+'</i><span>вам '+st.age+' '+plural(st.age,['год','года','лет'])+': '+digits(st.age).join(' + ')+(st.age>9?' = '+chainOf(digits(st.age)).chain.join(' → '):'')+' · '+Yn.name.toLowerCase()+', до '+fmt(st.until)+'</span><span class="wh-left">· осталось '+left+' '+plural(left,['день','дня','дней'])+'</span></div>'+
         '<div class="wh-arrow"><i>'+st.now+'</i>→<i>'+st.next+'</i> в день рождения начнётся личный год '+st.next+' · '+Yx.name.toLowerCase()+'</div>'+
-        '<button class="btn btn-primary js-order" data-product="report" type="button">Как прожить ваш '+cy+' — разбор «Мой 2027»</button>';
+        '<button class="btn btn-primary js-order" data-product="report" type="button">Открыть все 12 месяцев '+cy+' — 498 ₽</button>';
       var fin=$('whFin'),now=new Date();
       if(now>=new Date(2027,0,1)){fin.hidden=true;return;}
       var e26=py(cur.d,cur.m,2026),F=FIN[e26];
@@ -2963,24 +2971,26 @@ section[hidden]{display:none!important}
     document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm')setTimeout(function(){syncFromCalc();if(last)show(false);},0);});
     function r9(n){while(n>9)n=sum(digits(n));return n;}
     function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function shut(title,n,p){var f=['Профессия','Направление в вашей сфере','Город','Место для жизни','Работа мечты','Ваше дело','Подходящая сфера','Новое место'];var c='';for(var i=0;i<n;i++)c+='<li>'+f[(i*3+n)%f.length]+'</li>';return '<div class="dl-shut" role="button" tabindex="0" data-p="'+p+'"><b>🔒 '+title+'</b><ul class="dl-chips dl-blur" aria-hidden="true">'+c+'</ul></div>';}
+    var NOTE='<p class="dl-note">Это примеры под ваши числа: задачу, темперамент, миссию и число сознания (души). Подходят и смежные профессии и места — те, что близки к описанным по сути.</p>';
     function lock(t,p){return '<div class="fr-item lock" role="button" tabindex="0" data-p="'+p+'" title="Откроется в полном разборе"><span class="ic" aria-hidden="true">🔒</span><div><b>'+t+'</b><p aria-hidden="true">Этот пункт рассчитывается лично по вашей дате рождения и откроется в полном разборе.</p></div></div>';}
     function render(dd,mm,yy){
       var ds=pad(dd)+pad(mm)+yy,parts=digits(ds),s=sum(parts),n=r9(s),soul=r9(dd),p27=r9(sum(digits(pad(dd)+pad(mm)+'2027'))),html;
       var share='https://t.me/share/url?url='+encodeURIComponent('https://kodgoda.ru/#delo')+'&text=';
       if(k==='w'){var w=W[n];
         html='<div class="dl-top"><span class="big">'+n+'</span><div><p class="eyebrow">Число миссии · кем работать</p><h3>'+w.t+'</h3></div></div>'+
-          '<p>'+w.x+'</p><h4>Где вы в потоке</h4><ul class="dl-chips">'+w.f.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
-          '<p class="dl-hard"><b>Где будет тяжело:</b> '+w.h+'</p>'+
-          '<div class="dl-locks">'+lock('Ваше точное направление: миссия '+n+' + сознание '+soul,'mini-work')+lock('Когда менять работу или просить повышения: ваши месяцы 2027','mini-work')+lock('Как поднять доход именно в вашем деле','mini-work')+lock('Что мешает реализоваться и как это обойти','mini-work')+'</div>'+
-          '<div class="dl-cta"><p>В полном разборе «Ваше дело» я соединяю два числа — миссии и сознания — и называю 3 конкретных направления, где вы раскроетесь, ваши месяцы 2027 для смены работы и что мешает доходу. PDF придёт в Telegram за 1–2 минуты.</p>'+
-          '<div class="dl-acts"><button class="btn btn-primary js-order cta-pulse" data-product="mini-work" type="button">Узнать своё дело — 197 ₽</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+share+encodeURIComponent('Посчитала по дате рождения, кем мне работать: '+w.t+'. Проверь себя:')+'">Отправить подруге</a></div></div>';
+          '<p>'+w.x+'</p><h4>Здесь вы раскроетесь</h4><ul class="dl-chips">'+w.f.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+          '<p class="dl-hard"><b>Здесь вы теряете силы:</b> '+w.h+'</p>'+shut('Ваши 7 профессий — подобраны по двум числам',7,'mini-work')+NOTE+
+          '<div class="dl-locks">'+lock('Ваше главное дело: миссия '+n+' + число сознания '+soul,'mini-work')+lock('Месяцы 2027, когда менять работу и просить повышение','mini-work')+lock('Почему вам недоплачивают — и как это изменить','mini-work')+lock('Что тормозит вашу реализацию и как это обойти','mini-work')+'</div>'+
+          '<div class="dl-cta"><p><b>Хватит гадать, «моё это или нет».</b> В разборе «Ваше дело» я соединяю число миссии и число сознания и называю конкретные профессии, где вы раскроетесь, месяцы 2027 для смены работы и что мешает вашему доходу. PDF придёт в Telegram за 1–2 минуты. Не пришёл — верну деньги.</p>'+
+          '<div class="dl-acts"><button class="btn btn-primary js-order cta-pulse" data-product="mini-work" type="button">Открыть моё дело — 450 ₽</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+share+encodeURIComponent('Посчитала по дате рождения, кем мне работать: '+w.t+'. Проверь себя:')+'">Отправить подруге</a></div></div>';
       }else{var q=P[n];
         html='<div class="dl-top"><span class="big">'+n+'</span><div><p class="eyebrow">Число миссии · ваше место</p><h3>'+q.t+'</h3></div></div>'+
-          '<p>'+q.x+'</p><h4>Вам подходят, например</h4><div class="dl-ex">'+q.e.map(function(x){return '<div><b>'+x[0]+'</b><span>— '+x[1]+'</span></div>';}).join('')+'</div>'+
-          '<div class="dl-move"><span class="eyebrow" style="margin:0">Переезд в 2027</span><b>Ваш персональный 2027 — '+p27+' · '+YN[p27].toLowerCase()+'</b><p>'+MV[p27]+'</p><small style="color:var(--mist)">Персональный 2027 год действует с октября 2026.</small></div>'+
-          '<div class="dl-locks">'+lock('Ещё 4 места для жизни: в России и за рубежом','mini-place')+lock('Где вам жить, а где отдыхать — по числу сознания '+soul,'mini-place')+lock('Лучшие месяцы 2027 для переезда','mini-place')+lock('Что проверить перед переездом, чтобы прижиться','mini-place')+'</div>'+
-          '<div class="dl-cta"><p>В полном разборе «Ваше место» — 6 мест для жизни под ваши числа, где отдыхать, лучшие месяцы для переезда и что учесть, чтобы прижиться на новом месте. PDF придёт в Telegram за 1–2 минуты.</p>'+
-          '<div class="dl-acts"><button class="btn btn-primary js-order cta-pulse" data-product="mini-place" type="button">Узнать своё место — 197 ₽</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+share+encodeURIComponent('Посчитала по дате рождения, где мне будет хорошо жить: '+q.t+'. Проверь себя:')+'">Отправить подруге</a></div></div>';
+          '<p>'+q.x+'</p><h4>Места, где вам будет хорошо</h4><div class="dl-ex">'+q.e.map(function(x){return '<div><b>'+x[0]+'</b><span>— '+x[1]+'</span></div>';}).join('')+'</div>'+
+          shut('Ещё 4 города для жизни — в России и за рубежом',4,'mini-place')+NOTE+'<div class="dl-move"><span class="eyebrow" style="margin:0">Переезд в 2027</span><b>Ваш персональный 2027 — '+p27+' · '+YN[p27].toLowerCase()+'</b><p>'+MV[p27]+'</p><small style="color:var(--mist)">Персональный 2027 год действует с октября 2026.</small></div>'+
+          '<div class="dl-locks">'+lock('Где жить, а где только отдыхать — по числу сознания '+soul,'mini-place')+lock('Месяцы 2027, когда переезд пройдёт легче всего','mini-place')+lock('Как прижиться на новом месте и не сбежать обратно','mini-place')+'</div>'+
+          '<div class="dl-cta"><p><b>Переезд — дорогое решение, чтобы принимать его наугад.</b> В разборе «Ваше место» — 6 мест для жизни под ваши числа, где отдыхать, лучшие месяцы для переезда и как прижиться на новом месте. PDF придёт в Telegram за 1–2 минуты. Не пришёл — верну деньги.</p>'+
+          '<div class="dl-acts"><button class="btn btn-primary js-order cta-pulse" data-product="mini-place" type="button">Открыть моё место — 450 ₽</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+share+encodeURIComponent('Посчитала по дате рождения, где мне будет хорошо жить: '+q.t+'. Проверь себя:')+'">Отправить подруге</a></div></div>';
       }
       return {html:html,parts:parts,s:s,n:n};
     }
@@ -2996,8 +3006,8 @@ section[hidden]{display:none!important}
     }
     $('dlForm').addEventListener('submit',function(e){e.preventDefault();show(true);});
     [$('dlTabW'),$('dlTabP')].forEach(function(b){b.addEventListener('click',function(){k=b.dataset.k;$('dlTabW').setAttribute('aria-selected',k==='w'?'true':'false');$('dlTabP').setAttribute('aria-selected',k==='p'?'true':'false');if(last)show(true);});});
-    $('dlRes').addEventListener('click',function(e){var l=e.target.closest('.fr-item.lock');if(l){var b=$('dlRes').querySelector('.js-order');if(b)b.click();}});
-    $('dlRes').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('.fr-item.lock')){e.preventDefault();var b=$('dlRes').querySelector('.js-order');if(b)b.click();}});
+    $('dlRes').addEventListener('click',function(e){var l=e.target.closest('.fr-item.lock,.dl-shut');if(l){var b=$('dlRes').querySelector('.js-order');if(b)b.click();}});
+    $('dlRes').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('.fr-item.lock,.dl-shut')){e.preventDefault();var b=$('dlRes').querySelector('.js-order');if(b)b.click();}});
     if(/^#delo-(w|p)$/.test(location.hash)){k=location.hash.slice(-1);$('dlTabW').setAttribute('aria-selected',k==='w'?'true':'false');$('dlTabP').setAttribute('aria-selected',k==='p'?'true':'false');setTimeout(function(){sec.scrollIntoView();},80);}
   })();
   // ===== v20: квиз =====
