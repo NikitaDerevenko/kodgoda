@@ -1188,8 +1188,27 @@ section[hidden]{display:none!important}
 @media (max-width:900px){.rt-formula{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.rt-veil{transition:none}.rt-pop,.rt-formula .rt-t{animation:none}}
 </style>
+<style>
+/* ===== упрощённая главная (v33) ===== */
+/* 1. Результаты не показываем, пока человек не ввёл свою дату */
+body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!important}
+/* 2. Дополнительные калькуляторы и дубль товара — свёрнуты, раскрываются по ссылке */
+.kg-fold{display:none!important}
+/* 3. 3D-фон за кругом убран */
+.m3d{display:none!important}
+/* 4. Плитки «Ещё бесплатно» */
+.kgm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.kgm{display:grid;gap:4px;align-content:start;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(13,16,48,.55);color:var(--star);text-decoration:none;transition:border-color .2s,transform .2s}
+.kgm:hover,.kgm:focus-visible{border-color:rgba(134,205,252,.55);transform:translateY(-2px)}
+.kgm b{font-weight:600;font-size:1.02rem}
+.kgm span{font-size:.9rem;color:var(--mist);line-height:1.45}
+.kgm i{font-style:normal;color:var(--sky);font-size:.85rem;margin-top:6px}
+.kg-sample{margin:-6px 0 18px}
+@media (max-width:760px){.kgm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.kgm-grid{gap:8px}.kgm{padding:14px;border-radius:14px}.kgm b{font-size:.95rem}.kgm span{font-size:.8rem}.kgm i{margin-top:2px}}
+</style>
 </head>
-<body>
+<body class="kg-pre">
 
 <div class="grain" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -1355,7 +1374,7 @@ section[hidden]{display:none!important}
     </div>
   </section>
 
-  <section class="band tight" id="delo" aria-label="Кем работать и где жить">
+  <section class="band tight kg-fold" id="delo" aria-label="Кем работать и где жить">
     <div class="wrap">
       <div class="band-head" style="text-align:center;max-width:760px;margin:0 auto">
         <p class="eyebrow">Дело и место · считается бесплатно</p>
@@ -1398,6 +1417,7 @@ section[hidden]{display:none!important}
         <h2>Что вы хотите понять о себе?</h2>
       </div>
       <p class="pk-lead">Самое выгодное — «Всё о себе»: главное о вас и ваш 2027 в одном заказе, почти вдвое дешевле, чем по отдельности. Файлы придут в Telegram за 1–2 минуты.</p>
+<p class="kg-sample"><a class="textlink" href="https://kodgoda.ru/files/obrazec-moy-2027.pdf" target="_blank" rel="noopener" download>Скачать пример разбора «Мой 2027» — 4 страницы PDF →</a></p>
       <div class="ladder" id="ladder">
         <div class="step hl glow"><span class="pill">Самое выгодное</span><span class="price">699 ₽</span><h3>«Всё о себе»</h3><p>Для тех, кто хочет наконец понять себя и свой год. Два файла о вас: «Мой 2027» на 27 страниц и «Вы по числам» на ~21 страницу — какой вы человек, числа сознания и миссии, денежный код, денежный потенциал и три шага, число по ФИО.</p><p class="fit">По отдельности — 1 286 ₽</p><button class="btn btn-primary js-order" data-product="pack-me" type="button">Взять «Всё о себе»</button></div>
         <div class="step more glow"><span class="pill">Для двоих</span><span class="price">996 ₽</span><h3>«Всё о паре»</h3><p>Характер каждого, что вас соединяет в быту, кто за что отвечает дома, что раздражает и как гасить ссоры, число пары, годы пары на 9 лет и 2027 по месяцам с днями для свиданий. Плюс файл про свадьбу: проверка даты или подбор лучших дат.</p><button class="btn btn-primary js-order" data-product="pack-pair" type="button">Взять «Всё о паре»</button></div>
@@ -1451,7 +1471,7 @@ section[hidden]{display:none!important}
     </div>
   </section>
 
-  <section class="band" id="report">
+  <section class="band kg-fold" id="report">
     <div class="wrap report">
       <div style="min-width:0">
         <p class="eyebrow">Разбор «Мой 2027»</p>
@@ -1603,7 +1623,7 @@ section[hidden]{display:none!important}
     </div>
   </section>
 
-  <section class="band tight xtabs-sec" id="xtabs" aria-label="Ещё бесплатно">
+  <section class="band tight xtabs-sec kg-fold" id="xtabs" aria-label="Ещё бесплатно">
     <div class="wrap">
       <div class="band-head" style="text-align:center;max-width:720px;margin:0 auto">
         <p class="eyebrow">Ещё бесплатно</p>
@@ -1616,7 +1636,7 @@ section[hidden]{display:none!important}
     </div>
   </section>
 
-  <section class="band tight xtab" id="compat" role="tabpanel" aria-labelledby="xtCompat">
+  <section class="band tight xtab kg-fold" id="compat" role="tabpanel" aria-labelledby="xtCompat">
     <div class="wrap compat">
       <div style="display:grid;gap:18px;min-width:0">
         <p class="eyebrow">Совместимость по дате рождения</p>
@@ -1653,7 +1673,7 @@ section[hidden]{display:none!important}
   </section>
 
 
-  <section class="band tight xtab" id="matrix" role="tabpanel" aria-labelledby="xtMatrix" hidden>
+  <section class="band tight xtab kg-fold" id="matrix" role="tabpanel" aria-labelledby="xtMatrix" hidden>
     <div class="wrap mx">
       <svg class="mx-svg" id="mxSvg" viewBox="0 0 400 400" role="img" aria-label="Схема матрицы судьбы"></svg>
       <div style="display:grid;gap:16px;min-width:0">
@@ -1759,6 +1779,20 @@ section[hidden]{display:none!important}
         </div>
         <p class="cert-desc" id="certDesc">Полный разбор года на 27 страниц по дате рождения получателя. Файл придёт сразу.</p>
         <button class="btn btn-primary js-order" id="certBtn" data-product="gift" type="button" style="justify-self:start">Подарить — 498 ₽</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight" id="more-free" aria-label="Ещё бесплатно">
+    <div class="wrap">
+      <div class="band-head"><p class="eyebrow">Ещё бесплатно</p><h2>Посчитайте и другое</h2></div>
+      <div class="kgm-grid">
+        <a class="kgm" href="/kem-rabotat-po-date-rozhdeniya/"><b>Кем работать</b><span>Дело, в котором вы раскроетесь</span><i>Посчитать →</i></a>
+        <a class="kgm" href="/kuda-pereehat-po-date-rozhdeniya/"><b>Куда переехать</b><span>Места, где вам будет хорошо, и переезд в 2027</span><i>Посчитать →</i></a>
+        <a class="kgm" href="#" data-to="compat"><b>Совместимость пары</b><span>Что держит вас вместе — по двум датам рождения</span><i>Посчитать →</i></a>
+        <a class="kgm" href="#" data-to="matrix"><b>Матрица судьбы</b><span>Ваши 22 энергии по дате рождения</span><i>Посчитать →</i></a>
+        <a class="kgm" href="#" data-to="minis"><b>Число по ФИО и другие</b><span>Денежный код, дата свадьбы, число ребёнка</span><i>Посчитать →</i></a>
+        <a class="kgm" href="/chislo-dnya/"><b>Прогноз дня</b><span>Ваше число на сегодня</span><i>Посмотреть →</i></a>
       </div>
     </div>
   </section>
@@ -2240,7 +2274,7 @@ section[hidden]{display:none!important}
     var d=+$('bd').value,m=+$('bm').value,y=+$('by').value;
     if(!valid(d,m,y)){toast('В этом месяце нет '+d+'-го числа — проверьте дату');return;}
     var ds=pad(d)+'.'+pad(m)+'.'+y,res=personalYear(d,m);
-    function fin(){showYear(res,(user?'Ваш расчёт · ':'Пример расчёта · ')+ds);
+    function fin(){if(user)document.body.classList.remove('kg-pre');showYear(res,(user?'Ваш расчёт · ':'Пример расчёта · ')+ds);
       if(user)$('calcNote').textContent='Расчёт для '+ds+'. Подробнее по месяцам — в разборе «Мой 2027».';}
     if(ritual&&!reduce&&window.kgRitual){active=1;window.kgRitual.play({parts:res.parts,chain:res.chain,done:fin});return;}
     fin();
@@ -2850,7 +2884,7 @@ section[hidden]{display:none!important}
       frame(performance.now());cv.classList.add('on');if(!rm)requestAnimationFrame(loop);
     }
     function load(){var sc=document.createElement('script');sc.src='/files/three.min.js';sc.async=true;sc.onload=start;document.head.appendChild(sc);}
-    if(document.readyState==='complete')setTimeout(load,600);else addEventListener('load',function(){setTimeout(load,600);});
+    /* 3D-фон отключён в упрощённой версии */
   })();
 
   function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show');},3200);}
@@ -3375,6 +3409,30 @@ section[hidden]{display:none!important}
   function $s(id){return document.getElementById(id);}
   skip.addEventListener('click',function(){if(finishFn)finishFn();});
   window.kgRitual=R;
+})();
+</script>
+<script>
+/* ===== упрощённая главная: раскрытие свёрнутых блоков по ссылкам ===== */
+(function(){
+  var orig=window.kgReveal||function(){};
+  var GROUPS={delo:['delo'],compat:['xtabs','compat','matrix'],matrix:['xtabs','compat','matrix']};
+  function unfold(id){(GROUPS[id]||[]).forEach(function(s){var el=document.getElementById(s);if(el)el.classList.remove('kg-fold');});}
+  function scrollTo(id){var el=document.getElementById(id);if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},40);}
+  window.kgReveal=function(id){
+    if(id==='report'){scrollTo('prices');return;}
+    if((id==='free'||id==='koleso')&&document.body.classList.contains('kg-pre')){
+      scrollTo('calc');var b=document.querySelector('#calcForm button[type=submit]');if(b)setTimeout(function(){b.focus({preventScroll:true});},600);return;}
+    unfold(id);return orig(id);
+  };
+  function fromHash(){var id=location.hash.slice(1);if(GROUPS[id])unfold(id);}
+  fromHash();window.addEventListener('hashchange',fromHash);
+  /* номера разделов (01, 02…) — подряд, без пропусков на свёрнутых блоках */
+  function renum(){var i=0;Array.prototype.forEach.call(document.querySelectorAll('main .eyebrow[data-n]'),function(e){
+    var s=e.closest('section');if(s&&s.offsetParent===null&&getComputedStyle(s).position!=='fixed')return;e.dataset.n=String(++i).padStart(2,'0');});}
+  renum();
+  if(window.MutationObserver){var mo=new MutationObserver(function(){requestAnimationFrame(renum);});
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+    Array.prototype.forEach.call(document.querySelectorAll('main section'),function(s){mo.observe(s,{attributes:true,attributeFilter:['class','hidden']});});}
 })();
 </script>
 </body>
