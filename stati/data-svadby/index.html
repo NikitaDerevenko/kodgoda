@@ -1312,6 +1312,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
           </dl>
           <a class="textlink" id="resMore" href="#god-1">Подробнее о годе 1 →</a>
           <button class="share-btn" type="button" data-share="d" style="justify-self:start">Скопировать ссылку на мой расчёт</button>
+          <a class="textlink" href="https://t.me/alana_kodgoda" target="_blank" rel="noopener" data-social="telegram">Каждое утро — число дня в канале Аланы →</a>
         </article>
         <aside class="steps">
           <details class="m-more steps-fold"><summary>Откуда это число</summary>
@@ -2091,7 +2092,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
     <div style="display:grid;gap:10px">
       <a class="brand" href="/"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span><b>Светлана Деревенко</b><small>нумеролог · энергопрактик</small></span></a>
       <p>Реквизиты исполнителей — в <a class="textlink" href="#oferta">договоре-оферте</a>. Чеки выдаются через «Мой налог». Сайт: kodgoda.ru</p>
-      <div class="foot-soc"><h4>Алана в соцсетях</h4><ul><li><a href="https://www.youtube.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="youtube">YouTube</a></li><li><a href="https://www.tiktok.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="tiktok">TikTok</a></li><li><a href="https://dzen.ru/alana_kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="dzen">Дзен</a></li></ul></div>
+      <div class="foot-soc"><h4>Алана в соцсетях</h4><ul><li><a href="https://t.me/alana_kodgoda" target="_blank" rel="noopener" data-social="telegram">Telegram-канал</a></li><li><a href="https://www.youtube.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="youtube">YouTube</a></li><li><a href="https://www.tiktok.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="tiktok">TikTok</a></li><li><a href="https://dzen.ru/alana_kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="dzen">Дзен</a></li></ul></div>
     </div>
     <div><h4>Разделы</h4><ul><li><a href="#" data-to="calc">Прогноз 2027</a></li><li><a href="#" data-to="compat">Совместимость</a></li><li><a href="#" data-to="report">Разбор «Мой 2027»</a></li><li><a href="#" data-to="mandala">«Наша Мандала»</a></li><li><a href="#" data-to="matrix">Матрица судьбы</a></li><li><a href="#" data-to="prices">Подарочный сертификат</a></li><li><a href="#" data-to="prices">Цены</a></li><li><a href="/chislo-dnya/">Число дня</a></li><li><a href="/stati/">Статьи</a></li></ul></div>
     <div><h4>Документы</h4><ul><li><a href="#oferta">Договор-оферта</a></li><li><a href="#privacy">Политика конфиденциальности</a></li></ul><h4 style="margin-top:18px">Персональные годы</h4><ul id="footYears" style="display:flex;flex-wrap:wrap;gap:6px 12px"></ul></div>
@@ -2794,6 +2795,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
         return {t:'По дате '+d[1]+'.'+d[2]+'.'+d[3]+': ваш 2027 — год '+py+' («'+NAMES[py]+'»). Число сознания — '+soul+', число миссии — '+mis+'. На главной покажу, что это значит, а полный разбор «Мой 2027» по месяцам — 498 ₽.',a:[['Посмотреть мой год','calc:'+dd+'.'+mm+'.'+yy,1],['Полный разбор — 498 ₽','order:report']]};}}
       if(/(врач|болезн|болит|боли |здоров|давлен|самочув|лекарств|таблет|диагноз|беремен|суицид|умереть)/.test(t))return {t:'С вопросами здоровья — только к врачу. Нумерология не заменяет медицину. Если хотите, передам вопрос Светлане, она подскажет, что можно посмотреть по датам.',a:[['Написать Светлане','ask',1]]};
       if(/(привет|здравств|добрый|хай|hello)/.test(t)&&t.length<25)return {t:'Здравствуйте! Я Алана, помощница Светланы Деревенко, нумеролога и энергопрактика. Напишите дату рождения — сразу скажу, какой у вас 2027 год. Или спросите про разборы и цены.',a:[]};
+      if(/(канал|подписат|подписк|соцсет|ютуб|youtube|тикток|tiktok|дзен)/.test(t))return {t:'В моём Telegram-канале каждое утро выходит число дня. Ещё есть YouTube, TikTok и Дзен — ссылки внизу страницы.',a:[['Открыть канал','tgch',1]]};
       if(/(матриц)/.test(t))return {t:'Матрица судьбы — это 22 энергии вашей даты рождения: предназначение, деньги, отношения, линия отца и линия матери. Ключевые точки можно посмотреть бесплатно, подробно Светлана разбирает её на личной сессии.',a:[['Построить матрицу','go:matrix',1],['Личная сессия','order:session']]};
       if(/(совмест|пара|пары|муж|жена|партн|любим|отношен)/.test(t))return {t:'Совместимость считаю по двум датам рождения: складываем числа миссии обоих. Число пары — бесплатно, «Всё о паре» с годами пары и файлом про свадьбу — 996 ₽, парная консультация со Светланой — 3 888 ₽.',a:[['Посчитать пару','go:compat',1],['«Всё о паре» — 996 ₽','order:pack-pair']]};
       if(/(мандал|семинар|групп)/.test(t))return {t:'«Наша Мандала 2027» — онлайн-встреча по записи (дату Светлана сообщает лично), группа до 6 человек. Каждый чертит мандалу своего года, Светлана и Марина Пирог разбирают его по 9 позициям, в подарок — групповая практика. 3 509 ₽, постоянным — 3 005 ₽.',a:[['Подробнее','go:mandala',1],['Оставить заявку','order:mandala']]};
@@ -2830,6 +2832,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
       var b=e.target.closest('button[data-do]');if(!b)return;var d=b.dataset.do;
       if(d.indexOf('q:')===0){ask(d.slice(2));return;}
       if(d==='ask'){if(typeof tg==='function')tg('ask');return;}
+      if(d==='tgch'){(window.kgGoal||Object)('social',{net:'telegram'});window.open('https://t.me/alana_kodgoda','_blank','noopener');return;}
       if(d.indexOf('go:')===0){go(d.slice(3));if(matchMedia('(max-width:760px)').matches)closeChat();return;}
       if(d.indexOf('order:')===0){if(typeof openDlg==='function')openDlg(d.slice(6),b);return;}
       if(d.indexOf('calc:')===0){var p=d.slice(5).split('.');var bd=$('bd'),bm=$('bm'),by=$('by');if(bd&&bm&&by){bd.value=p[0];bm.value=p[1];by.value=p[2];var f=$('calcForm');if(f){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}));}}go('calc');if(matchMedia('(max-width:760px)').matches)closeChat();}
