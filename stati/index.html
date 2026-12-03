@@ -569,6 +569,7 @@ header.top{position:sticky;top:0;z-index:30}
 .site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .site-foot a{text-decoration:none}
 .site-foot a:hover{color:var(--sky)}
+.site-foot .foot-soc ul{display:flex;flex-wrap:wrap;gap:6px 16px}.site-foot .foot-soc h4{margin-top:8px}
 .site-foot .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:8px}
 @media (max-width:760px){.site-foot .wrap{grid-template-columns:1fr}}
 .demo-note{background:rgba(134,205,252,.1);border:1px solid rgba(134,205,252,.35);color:var(--sky);border-radius:10px;padding:10px 14px}
@@ -2060,7 +2061,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
   <div class="wrap doc">
     <p class="crumbs"><a href="/">Главная</a> / Политика конфиденциальности</p>
     <h2>Политика обработки персональных данных</h2>
-    <p class="muted">Редакция от 1 ноября 2026 года</p>
+    <p class="muted">Редакция от 3 декабря 2026 года</p>
     <h3>1. Оператор</h3>
     <p>Оператор персональных данных — самозанятый Деревенко Никита Анатольевич, ИНН 532004404152 (далее — Оператор): он ведёт сайт и Telegram-бот @kkodgoda_bot. Данные заказов на личные услуги Светланы Деревенко (самозанятая, ИНН 532003357005) Оператор передаёт ей для оказания этих услуг. Связь с Оператором — Telegram-бот @kkodgoda_bot. Политика действует в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
     <h3>2. Какие данные обрабатываются</h3>
@@ -2068,11 +2069,13 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
     <h3>3. Зачем</h3>
     <p>Чтобы подготовить разбор, записать на встречу «Наша Мандала» или консультацию, связаться по заказу и выдать чек.</p>
     <h3>4. Основание и сроки</h3>
-    <p>Данные обрабатываются с вашего согласия, которое вы даёте, отмечая галочку в форме заказа. Данные хранятся на серверах в России не дольше 3 лет после последнего заказа или до отзыва согласия.</p>
+    <p>Данные обрабатываются с вашего согласия, которое вы даёте, отмечая галочку в форме заказа. Данные хранятся на серверах в России не дольше 3 лет после последнего заказа или до отзыва согласия. Исключения при удалении — в разделе 6.</p>
     <h3>5. Передача третьим лицам</h3>
     <p>Данные не продаются и не передаются третьим лицам, кроме платёжного сервиса для проведения оплаты и Светланы Деревенко — по заказам на её личные услуги.</p>
     <h3>6. Ваши права</h3>
-    <p>Вы можете узнать, какие данные о вас хранятся, исправить их или отозвать согласие — напишите в Telegram. Данные будут удалены в течение 10 рабочих дней.</p>
+    <p>Вы можете узнать, какие данные о вас хранятся, исправить их или отозвать согласие — напишите в Telegram. По такой просьбе данные будут удалены в течение 10 рабочих дней.</p>
+    <p>Удалить данные можно и самостоятельно в боте @kkodgoda_bot: «Настройки» → «Удалить мои данные». Бот сразу стирает профиль, переписку с ботом, историю действий, сведения в заказах и готовые файлы разборов; неоплаченные заказы и заявки отменяются. Если по оплаченному заказу файл ещё не выдан, бот сначала предложит его получить. Копии вашей переписки и документов, которые уже есть у Оператора и Светланы Деревенко вне базы бота, они удаляют вручную в течение 10 рабочих дней.</p>
+    <p>Остаются записи об оплатах без вашего имени и Telegram (услуга, сумма, даты, номер платежа, чек) — они нужны для налогового учёта. Из резервных копий базы данные уходят примерно за две недели.</p>
     <h3>7. Расчёты на сайте</h3>
     <p>Бесплатные калькуляторы считают прямо в браузере: введённые даты не отправляются Оператору. Чтобы не вводить дату заново, сайт запоминает её только в вашем браузере (localStorage); удалить её можно, очистив данные сайта в браузере.</p>
     <p><b>Cookie и аналитика.</b> С вашего согласия сайт использует сервис веб-аналитики Яндекс Метрика (ООО «Яндекс», Россия): он сохраняет cookie и собирает обезличенные данные о посещении — страницы, источник перехода, тип устройства и браузера, примерный регион, действия на сайте (в том числе запись сеансов, при этом введённые в поля значения не записываются). Это нужно, чтобы понимать, какие разделы полезны, и улучшать сайт. Рекламные пиксели сайт не использует. Согласие спрашивается при первом визите; без него Метрика не загружается. Отозвать согласие можно кнопкой «Настройки cookie» внизу сайта или очистив cookie браузера. Данные Метрики обрабатываются по <a class="textlink" href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">политике конфиденциальности Яндекса</a>.</p>
@@ -2087,11 +2090,12 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
     <div style="display:grid;gap:10px">
       <a class="brand" href="/"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span><b>Светлана Деревенко</b><small>нумеролог · энергопрактик</small></span></a>
       <p>Реквизиты исполнителей — в <a class="textlink" href="#oferta">договоре-оферте</a>. Чеки выдаются через «Мой налог». Сайт: kodgoda.ru</p>
+      <div class="foot-soc"><h4>Алана в соцсетях</h4><ul><li><a href="https://www.youtube.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="youtube">YouTube</a></li><li><a href="https://www.tiktok.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="tiktok">TikTok</a></li><li><a href="https://dzen.ru/alana_kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="dzen">Дзен</a></li></ul></div>
     </div>
     <div><h4>Разделы</h4><ul><li><a href="#" data-to="calc">Прогноз 2027</a></li><li><a href="#" data-to="compat">Совместимость</a></li><li><a href="#" data-to="report">Разбор «Мой 2027»</a></li><li><a href="#" data-to="mandala">«Наша Мандала»</a></li><li><a href="#" data-to="matrix">Матрица судьбы</a></li><li><a href="#" data-to="prices">Подарочный сертификат</a></li><li><a href="#" data-to="prices">Цены</a></li><li><a href="/chislo-dnya/">Число дня</a></li><li><a href="/stati/">Статьи</a></li></ul></div>
     <div><h4>Документы</h4><ul><li><a href="#oferta">Договор-оферта</a></li><li><a href="#privacy">Политика конфиденциальности</a></li></ul><h4 style="margin-top:18px">Персональные годы</h4><ul id="footYears" style="display:flex;flex-wrap:wrap;gap:6px 12px"></ul></div>
     <div class="legal">
-      <p class="ai-note">Алана — виртуальная ИИ-помощница сайта. Её ответы носят справочный характер; расчёты и разборы готовит нумеролог Светлана Деревенко.</p>
+      <p class="ai-note">Алана — ИИ-помощница. Расчёты и разборы готовит нумеролог Светлана Деревенко.</p>
       <p>Информация на сайте носит информационно-развлекательный характер и не является медицинской, психологической, юридической или финансовой консультацией.</p>
       <p><span class="age-mark" title="Возрастное ограничение по 436-ФЗ">18+</span> © 2026 Светлана Деревенко · <button class="ck-link" id="ckSet" type="button">Настройки cookie</button></p>
     </div>
@@ -2981,6 +2985,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
   })();
   document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm')kgGoal('calc');},true);
   document.addEventListener('click',function(e){var o=e.target.closest('.js-order');if(o){kgGoal('order',{product:o.dataset.product||''});return;}
+    var so=e.target.closest('a[data-social]');if(so){kgGoal('social',{net:so.dataset.social});return;}
     var a=e.target.closest('a[href*="t.me/"]');if(a)kgGoal('to_bot',{href:a.getAttribute('href')});},true);
   (function(){var v=$('svVid');if(v)v.addEventListener('play',function(){kgGoal('video');},{once:true});})();
 
