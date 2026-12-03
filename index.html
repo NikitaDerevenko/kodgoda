@@ -568,6 +568,7 @@ header.top{position:sticky;top:0;z-index:30}
 .site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .site-foot a{text-decoration:none}
 .site-foot a:hover{color:var(--sky)}
+.site-foot .foot-soc ul{display:flex;flex-wrap:wrap;gap:6px 16px}.site-foot .foot-soc h4{margin-top:8px}.site-foot .foot-soc-note{margin:6px 0 0;font-size:.78rem;opacity:.8}
 .site-foot .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:8px}
 @media (max-width:760px){.site-foot .wrap{grid-template-columns:1fr}}
 .demo-note{background:rgba(134,205,252,.1);border:1px solid rgba(134,205,252,.35);color:var(--sky);border-radius:10px;padding:10px 14px}
@@ -2087,6 +2088,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
     <div style="display:grid;gap:10px">
       <a class="brand" href="/"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span><b>Светлана Деревенко</b><small>нумеролог · энергопрактик</small></span></a>
       <p>Реквизиты исполнителей — в <a class="textlink" href="#oferta">договоре-оферте</a>. Чеки выдаются через «Мой налог». Сайт: kodgoda.ru</p>
+      <div class="foot-soc"><h4>Алана в соцсетях</h4><ul><li><a href="https://www.youtube.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="youtube">YouTube</a></li><li><a href="https://www.tiktok.com/@alana.kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="tiktok">TikTok</a></li><li><a href="https://dzen.ru/alana_kodgoda?utm_source=kodgoda.ru&amp;utm_medium=footer&amp;utm_campaign=alana" target="_blank" rel="noopener" data-social="dzen">Дзен</a></li></ul><p class="foot-soc-note">Алана — ИИ-помощница. Персонаж и голос созданы с помощью ИИ.</p></div>
     </div>
     <div><h4>Разделы</h4><ul><li><a href="#" data-to="calc">Прогноз 2027</a></li><li><a href="#" data-to="compat">Совместимость</a></li><li><a href="#" data-to="report">Разбор «Мой 2027»</a></li><li><a href="#" data-to="mandala">«Наша Мандала»</a></li><li><a href="#" data-to="matrix">Матрица судьбы</a></li><li><a href="#" data-to="prices">Подарочный сертификат</a></li><li><a href="#" data-to="prices">Цены</a></li><li><a href="/chislo-dnya/">Число дня</a></li><li><a href="/stati/">Статьи</a></li></ul></div>
     <div><h4>Документы</h4><ul><li><a href="#oferta">Договор-оферта</a></li><li><a href="#privacy">Политика конфиденциальности</a></li></ul><h4 style="margin-top:18px">Персональные годы</h4><ul id="footYears" style="display:flex;flex-wrap:wrap;gap:6px 12px"></ul></div>
@@ -2981,6 +2983,7 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
   })();
   document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm')kgGoal('calc');},true);
   document.addEventListener('click',function(e){var o=e.target.closest('.js-order');if(o){kgGoal('order',{product:o.dataset.product||''});return;}
+    var so=e.target.closest('a[data-social]');if(so){kgGoal('social',{net:so.dataset.social});return;}
     var a=e.target.closest('a[href*="t.me/"]');if(a)kgGoal('to_bot',{href:a.getAttribute('href')});},true);
   (function(){var v=$('svVid');if(v)v.addEventListener('play',function(){kgGoal('video');},{once:true});})();
 
