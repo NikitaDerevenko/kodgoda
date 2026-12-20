@@ -1219,6 +1219,36 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
 @media (max-width:760px){.kgm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.kgm-grid{gap:8px}.kgm{padding:14px;border-radius:14px}.kgm b{font-size:.95rem}.kgm span{font-size:.8rem}.kgm i{margin-top:2px}}
 </style>
+<style>
+/* ===== выбор «Что вы хотите узнать?» (ветка vybor-razdela) ===== */
+.kg-choose .ch-head{display:grid;gap:12px;max-width:740px;margin-bottom:26px}
+.ch-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.ch-grid{grid-template-columns:1fr 1fr}}
+.ch-btn{display:grid;gap:6px;align-content:center;text-align:left;min-height:96px;padding:20px 24px;border-radius:var(--r);border:1px solid var(--line);background:rgba(27,34,89,.55);color:var(--star);font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.ch-btn b{font:400 1.5rem/1.15 var(--font-display)}
+.ch-btn span{color:var(--mist);font-size:.95rem;line-height:1.4}
+.ch-btn:hover{border-color:var(--sky);background:rgba(27,34,89,.85)}
+.ch-btn[aria-pressed="true"]{border-color:var(--violet);background:rgba(146,120,242,.22)}
+.ch-link{background:none;border:0;padding:6px 2px;margin:0;color:var(--mist);font:inherit;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ch-link:hover{color:var(--sky)}
+.ch-all{margin-top:14px}
+.ch-picked{display:grid;gap:14px;max-width:760px}
+.ch-now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:1.05rem}
+.ch-now b{font-weight:600}
+.ch-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ch-steps li{display:grid;gap:10px;justify-items:start;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r);background:rgba(27,34,89,.4);color:var(--mist);font-size:.98rem;line-height:1.5}
+.ch-steps li b{color:var(--star)}
+body.kg-picked #choose .ch-grid,body.kg-picked #choose #chAll{display:none}
+body.kg-picked #choose .ch-head{margin-bottom:14px}
+body.kg-picked #choose .ch-head .lead{display:none}
+.ch-other{padding:6px 0 18px}
+.ch-other .ch-link{font-size:1rem}
+.kg-pk-off{display:none!important}
+body.kg-pick main[data-view="home"]:not([hidden]){display:flex;flex-direction:column}
+body.kg-pick #calc{order:-30}
+body.kg-pick #choose{order:-29;scroll-margin-top:72px}
+body.kg-pick .kg-pk-on{scroll-margin-top:72px}
+</style>
 </head>
 <body class="kg-pre">
 
@@ -1338,6 +1368,28 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
       </div>
     </div>
   </section>
+
+  <section class="band tight kg-choose" id="choose" aria-labelledby="chooseH" hidden>
+    <div class="wrap">
+      <div class="ch-head">
+        <p class="eyebrow">С чего начать</p>
+        <h2 id="chooseH">Что вы хотите узнать?</h2>
+        <p class="lead" id="chLead">Выберите, что вам сейчас ближе, — и страница подстроится. Ничего не пропадёт: остальные разделы останутся рядом.</p>
+      </div>
+      <div class="ch-grid" id="chGrid" role="group" aria-labelledby="chooseH">
+        <button class="ch-btn" type="button" data-pick="me" aria-pressed="false"><b>О себе</b><span>Характер, сильные стороны и ваш 2027 год</span></button>
+        <button class="ch-btn" type="button" data-pick="pair" aria-pressed="false"><b>О совместимости</b><span>Что связывает двоих и в чём вы по-разному дышите</span></button>
+        <button class="ch-btn" type="button" data-pick="forecast" aria-pressed="false"><b>Прогностика на год</b><span>Подробно на ваш персональный год — лично от Светланы</span></button>
+        <button class="ch-btn" type="button" data-pick="crisis" aria-pressed="false"><b>Переломные годы судьбы</b><span>Как устроен девятилетний цикл и на какой ступени вы сейчас</span></button>
+      </div>
+      <p class="ch-all" id="chAll"><button class="ch-link" type="button" data-pick="all">Пока не знаю, покажите всё</button></p>
+      <div class="ch-picked" id="chPicked" hidden>
+        <p class="ch-now" aria-live="polite"><span>Вы выбрали: <b id="chPickedName"></b></span> <button class="ch-link" type="button" id="chChange">Выбрать другое</button></p>
+        <ol class="ch-steps" id="chSteps"></ol>
+      </div>
+    </div>
+  </section>
+  <div class="ch-other" id="chOther" hidden><div class="wrap"><button class="ch-link" type="button" id="chOtherBtn" aria-expanded="false">Другие разделы ▾</button></div></div>
 
   <section class="code-scene" id="code-scene" aria-label="Как складывается персональный год" hidden>
     <div class="cs-stage">
@@ -3480,6 +3532,104 @@ body.kg-pre #calc .result,body.kg-pre #koleso,body.kg-pre #free{display:none!imp
   if(window.MutationObserver){var mo=new MutationObserver(function(){requestAnimationFrame(renum);});
     mo.observe(document.body,{attributes:true,attributeFilter:['class']});
     Array.prototype.forEach.call(document.querySelectorAll('main section'),function(s){mo.observe(s,{attributes:true,attributeFilter:['class','hidden']});});}
+})();
+</script>
+<script>
+/* ===== выбор «Что вы хотите узнать?» =====
+   KG_CHOOSE_BOT: false — шаг 2 не ведёт в бота, только напоминает про бесплатный расчёт на сайте.
+   true — показываем кнопку заказа (.js-order, откроет бота). Включать только после подтверждения Штаба, что бот отвечает.
+   Цены ниже — из каталога бота (products.py): pack-me 699, pack-pair 996, forecast 2499, report 498. */
+(function(){
+  var KG_CHOOSE_BOT=false;
+  var KEY='kg_pick';
+  var home=document.querySelector('main[data-view="home"]');
+  var sec=document.getElementById('choose');
+  if(!home||!sec||home.hidden)return;
+  var h1=document.querySelector('#calc .hero-text h1'),lead=document.querySelector('#calc .hero-text .lead'),
+      calcBtn=document.querySelector('#calcForm button[type=submit]');
+  var orig={h1:h1&&h1.innerHTML,lead:lead&&lead.textContent,btn:calcBtn&&calcBtn.textContent};
+  var OFFABLE=['prices','prognostika','mandala','more-free','xtabs','compat','matrix','delo'];
+  var PICKS={
+    me:{name:'О себе',h1:'Что ваша дата рождения говорит <em>о вас</em>',lead:'Введите дату рождения — за минуту покажу ваше число года, сильные стороны и то, о чём лучше помнить. Это бесплатно.',btn:'Узнать о себе',
+        show:['prices'],s1:'бесплатный расчёт по дате рождения — вверху страницы',
+        s2:{p:'pack-me',t:'«Всё о себе» — 699 ₽',d:'«Мой 2027» + характер, деньги, потенциал и число имени.'}},
+    pair:{name:'О совместимости',h1:'Что числа говорят <em>о вашей паре</em>',lead:'Начните со своей даты рождения — это бесплатно. Совместимость по двум датам — в блоке сразу под этим экраном.',btn:'Рассчитать мой год',
+        show:['xtabs','compat','prices'],reveal:'compat',s1:'бесплатная совместимость по двум датам — блок ниже',
+        s2:{p:'pack-pair',t:'«Всё о паре» — 996 ₽',d:'Разбор пары и дата свадьбы: подбор или проверка. Нужны даты рождения обоих.'}},
+    forecast:{name:'Прогностика на год',h1:'Ваш персональный год — <em>подробно</em>',lead:'Начните с даты рождения: покажу ступень вашего года и что она значит. Подробная прогностика лично от Светланы — ниже.',btn:'Узнать мой год',
+        show:['prognostika','prices'],s1:'бесплатный расчёт вашего персонального года — вверху страницы',
+        s2:{p:'forecast',t:'Прогностика «Мандала года» — 2 499 ₽',d:'PDF от Светланы, голосовое на 3–5 минут и неделя вопросов. По заявке.'}},
+    crisis:{name:'Переломные годы судьбы',h1:'Ваш путь по <em>девятилетнему циклу</em>',lead:'Жизнь идёт циклами по девять лет, у каждой ступени свой характер. Введите дату рождения — покажу, на какой ступени вы сейчас.',btn:'Показать мою ступень',
+        show:['xtabs','matrix','prices'],reveal:'matrix',s1:'бесплатный расчёт вверху и матрица судьбы ниже',
+        s2:{p:'report',t:'«Мой 2027» — 498 ₽',d:'Пять ключей и 12 месяцев: когда действовать, а когда беречь силы.'}}
+  };
+  var cur=null,showAll=false;
+  function $(id){return document.getElementById(id);}
+  function goal(n){try{(window.kgGoal||Object)(n);}catch(e){}}
+  function save(v){try{if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY);}catch(e){}}
+  function load(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function clear(){
+    document.body.classList.remove('kg-pick','kg-picked');
+    OFFABLE.forEach(function(id){var e=$(id);if(e){e.classList.remove('kg-pk-off','kg-pk-on');e.style.order='';}});
+    ['koleso','free','code-scene','chOther'].forEach(function(id){var e=$(id);if(e)e.style.order='';});
+    $('chOther').hidden=true;$('chPicked').hidden=true;
+    if(h1)h1.innerHTML=orig.h1;if(lead)lead.textContent=orig.lead;if(calcBtn)calcBtn.textContent=orig.btn;
+    Array.prototype.forEach.call(document.querySelectorAll('.ch-btn'),function(b){b.setAttribute('aria-pressed','false');});
+    cur=null;showAll=false;
+  }
+  function offAll(on){OFFABLE.forEach(function(id){var e=$(id);if(!e)return;
+    if(on&&!e.classList.contains('kg-pk-on'))e.classList.add('kg-pk-off');else e.classList.remove('kg-pk-off');});}
+  function steps(P){
+    var ol=$('chSteps');ol.innerHTML='';
+    var a=document.createElement('li');a.innerHTML='<span><b>Шаг 1.</b> Сначала — '+P.s1+'.</span>';
+    var go=document.createElement('button');go.type='button';go.className='btn btn-ghost';go.textContent='К бесплатному расчёту ↑';
+    go.addEventListener('click',function(){var c=$('calc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});var d=$('bd');if(d)setTimeout(function(){d.focus({preventScroll:true});},500);});
+    a.appendChild(go);ol.appendChild(a);
+    var b=document.createElement('li');b.innerHTML='<span><b>Шаг 2.</b> Потом, если захочется глубже: <b>'+P.s2.t+'</b>. '+P.s2.d+'</span>';
+    if(KG_CHOOSE_BOT){var o=document.createElement('button');o.type='button';o.className='btn btn-primary js-order';o.dataset.product=P.s2.p;o.textContent='Заказать';b.appendChild(o);}
+    ol.appendChild(b);
+  }
+  function apply(k,scroll){
+    var P=PICKS[k];if(!P){return;}
+    clear();cur=k;
+    var B=document.body;B.classList.add('kg-pick','kg-picked');
+    P.show.forEach(function(id,i){var e=$(id);if(!e)return;e.classList.add('kg-pk-on');e.classList.remove('kg-fold');e.style.order=String(-28+i);});
+    ['xtabs','compat','matrix'].forEach(function(id){var e=$(id);if(e&&P.show.indexOf(id)>=0&&P.show.indexOf('xtabs')>=0)e.classList.remove('kg-fold');});
+    if(P.reveal&&window.kgReveal)window.kgReveal(P.reveal);
+    $('koleso')&&($('koleso').style.order='-25');$('free')&&($('free').style.order='-24');
+    var co=$('chOther');co.hidden=false;co.style.order='-20';$('chOtherBtn').setAttribute('aria-expanded','false');$('chOtherBtn').textContent='Другие разделы ▾';
+    offAll(true);
+    if(h1)h1.innerHTML=P.h1;if(lead)lead.textContent=P.lead;if(calcBtn)calcBtn.textContent=P.btn;
+    $('chPickedName').textContent=P.name;$('chPicked').hidden=false;steps(P);
+    Array.prototype.forEach.call(document.querySelectorAll('.ch-btn'),function(b){b.setAttribute('aria-pressed',b.dataset.pick===k?'true':'false');});
+    if(scroll){var t=$('choose');if(t)setTimeout(function(){t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});},60);}
+  }
+  function pick(k){
+    if(k==='all'){clear();save('all');goal('choose_all');return;}
+    apply(k,true);save(k);goal('choose_'+k);
+    var f=document.getElementById('chChange');
+  }
+  function openAll(){showAll=true;offAll(false);var b=$('chOtherBtn');if(b){b.setAttribute('aria-expanded','true');b.textContent='Скрыть другие разделы ▴';}}
+  function closeAll(){showAll=false;offAll(true);var b=$('chOtherBtn');if(b){b.setAttribute('aria-expanded','false');b.textContent='Другие разделы ▾';}}
+  sec.hidden=false;
+  sec.addEventListener('click',function(e){
+    var b=e.target.closest('[data-pick]');if(b){pick(b.dataset.pick);if(b.dataset.pick!=='all'){var c=$('chChange');if(c)setTimeout(function(){c.focus({preventScroll:true});},120);}}
+  });
+  $('chChange').addEventListener('click',function(){
+    clear();save(null);goal('choose_reset');
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+    var f=sec.querySelector('.ch-btn');if(f)setTimeout(function(){f.focus({preventScroll:true});},300);
+  });
+  $('chOtherBtn').addEventListener('click',function(){showAll?closeAll():openAll();});
+  /* ссылки на скрытые разделы («Цены», «Совместимость» и т. п.) сами показывают раздел */
+  var prev=window.kgReveal;
+  window.kgReveal=function(id){
+    var e=id&&$(id);if(e&&e.classList.contains('kg-pk-off'))openAll();
+    return prev?prev.apply(this,arguments):undefined;
+  };
+  window.addEventListener('hashchange',function(){var id=location.hash.slice(1),e=id&&$(id);if(e&&e.classList.contains('kg-pk-off'))openAll();});
+  var saved=load();
+  if(saved&&PICKS[saved])apply(saved,false);
 })();
 </script>
 </body>
