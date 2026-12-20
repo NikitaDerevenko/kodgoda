@@ -109,7 +109,7 @@
     var rn=$('resNum');rn.textContent=n;rn.classList.remove('flash');void rn.offsetWidth;rn.classList.add('flash');$('resTitle').textContent=d.name;$('resText').textContent=d.text;
     $('resFocus').textContent=d.focus;$('resHelp').textContent=d.help;$('resAvoid').textContent=d.avoid;
     $('resTag').textContent=tag;$('resMore').href='#god-'+n;
-    (function(){var wn=$('wcNum');if(!wn)return;wn.textContent=n;$('wcN').textContent=n;$('wcName').textContent=d.name;var ex=/Пример/i.test(tag);$('wcTag').textContent=ex?'Пример: 14 марта 1987':'Ваша дата рождения';$('wheelCap').classList.toggle('mine',!ex);$('wcHint').textContent=ex?'Введите свою дату — круг покажет вашу ступень.':'Ниже — что значит ваша ступень и на чём сосредоточиться.';})();$('resMore').textContent='Подробнее о годе '+n+' →';(function(){var b=$('resBuy');if(b)b.textContent='Ваш год «'+d.name+'» по месяцам — 498 ₽';})();
+    (function(){var wn=$('wcNum');if(!wn)return;wn.textContent=n;$('wcN').textContent=n;$('wcName').textContent=d.name;var ex=/Пример/i.test(tag);$('wcTag').textContent=ex?'Пример: 14 марта 1987':'Ваша дата рождения';$('wheelCap').classList.toggle('mine',!ex);$('wcHint').textContent=ex?'Введите свою дату — круг покажет ваш год.':'Ниже — что значит ваш год и на чём сосредоточиться.';})();$('resMore').textContent='Подробнее о годе '+n+' →';(function(){var b=$('resBuy');if(b)b.textContent='Ваш год «'+d.name+'» по месяцам — 498 ₽';})();
     var html=res.parts.join(' + ')+' = <span>'+res.chain[0]+'</span>';
     for(var j=1;j<res.chain.length;j++){html+=' → '+digits(res.chain[j-1]).join(' + ')+' = <span>'+res.chain[j]+'</span>';}
     $('resMath').innerHTML=html;
@@ -137,7 +137,7 @@
       var A=destiny(a[0],a[1],a[2]),B=destiny(b[0],b[1],b[2]),S=chainOf(digits(A+B)).value,p=PAIR[S];return {A:A,B:B,S:S,t:p.t,x:p.x,p:p.p,g:p.g};},
     turns:function(a){var d=a[0],m=a[1],y=a[2];if(!valid(d,m,y))return null;var seq=[],one=0,nine=0,yr;
       for(yr=YEAR;yr<YEAR+9;yr++){var n=chainOf(digits(pad(d)+pad(m)+yr)).value;seq.push([yr,n]);if(n===1)one=yr;if(n===9)nine=yr;}
-      return {seq:seq,marks:'Ступень 1 («'+Y[1].name+'», начало нового девятилетия) — '+one+' год; ступень 9 («'+Y[9].name+'», завершение цикла) — '+nine+' год.'};}
+      return {seq:seq,marks:'Год 1 («'+Y[1].name+'», хорошо начинать новое: работа, переезд) — '+one+'; год 9 («'+Y[9].name+'», хорошо завершать и отпускать старое) — '+nine+'.'};}
   };
 
   function runPair(user){
@@ -410,9 +410,6 @@
         '<div class="wh-now"><span class="big">'+P+'</span><div><h3>'+cy+' · '+Yp.name+'</h3><span class="note">'+Yp.short+'</span></div></div>'+
         '<p style="margin:0">'+Yp.text.split('. ')[0]+'.</p>'+
         '<p style="margin:0" class="note">Персональный год начинается в октябре: ваш '+cy+'-й действует с октября '+(cy-1)+'.'+(ov?' До Нового года ещё звучат энергии '+(cy-1)+'-го — персональный год '+Pp+' · '+Y[Pp].name.toLowerCase()+'.':'')+'</p>'+
-        '<div class="wh-arrow" style="border-top:1px solid var(--line);padding-top:10px">Отдельно — <b style="color:var(--star)">личный год по возрасту</b></div>'+
-        '<div class="wh-arrow"><i>'+st.now+'</i><span>вам '+st.age+' '+plural(st.age,['год','года','лет'])+': '+digits(st.age).join(' + ')+(st.age>9?' = '+chainOf(digits(st.age)).chain.join(' → '):'')+' · '+Yn.name.toLowerCase()+', до '+fmt(st.until)+'</span><span class="wh-left">· осталось '+left+' '+plural(left,['день','дня','дней'])+'</span></div>'+
-        '<div class="wh-arrow"><i>'+st.now+'</i>→<i>'+st.next+'</i> в день рождения начнётся личный год '+st.next+' · '+Yx.name.toLowerCase()+'</div>'+
         '<button class="btn btn-primary js-order" data-product="report" type="button">Открыть все 12 месяцев '+cy+' — 498 ₽</button>';
       var fin=$('whFin'),now=new Date();
       if(now>=new Date(2027,0,1)){fin.hidden=true;return;}
@@ -553,7 +550,8 @@
   var KG_BOT='kkodgoda_bot';
   var KG_API='';   // адрес API на сервере, например 'https://api.kodgoda.ru' — тогда Алана отвечает через ИИ
   var KG_PASS_DATE=true, kgBirth='';
-  document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm'){var d=$('bd').value,m=$('bm').value,y=$('by').value;if(d&&m&&y)kgBirth=(d.length<2?'0'+d:d)+(m.length<2?'0'+m:m)+y;}},true);
+  window.kgSetBirth=function(a){var p=function(n){n=String(n);return n.length<2?'0'+n:n;};kgBirth=p(a[0])+p(a[1])+a[2];window.kgBirthSet=true;};
+  document.addEventListener('submit',function(e){if(e.target&&e.target.id==='calcForm'){var d=$('bd').value,m=$('bm').value,y=$('by').value;if(d&&m&&y){kgBirth=(d.length<2?'0'+d:d)+(m.length<2?'0'+m:m)+y;window.kgBirthSet=true;}}},true);
   function tg(start){var NODATE={ask:1,start:1,calendar:1,day:1,gift:1,'cert-forecast':1,'cert-mandala':1,'mini-business':1,'mini-wedding':1,'mini-child':1,pair:1};if(KG_PASS_DATE&&kgBirth&&!NODATE[start])start=start+'__'+kgBirth;(window.kgGoal||Object)('to_bot',{start:start.split('__')[0]});window.open('https://t.me/'+KG_BOT+'?start='+encodeURIComponent(start),'_blank','noopener');}
 
   /* v36: ещё форматы */
