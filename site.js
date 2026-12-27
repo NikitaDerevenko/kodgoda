@@ -750,6 +750,7 @@
   })();
 
   function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show');},3200);}
+  document.querySelectorAll('.js-kw').forEach(function(b){b.addEventListener('click',function(){tg('kw-2027_site');});});
   document.querySelectorAll('.js-bot').forEach(function(b){b.addEventListener('click',function(){if(KG_BOT){tg(b.closest('#calendar')?'calendar':'start');return;}toast('Бот запустится в ноябре — здесь будет ссылка на него');});});
 
   // звёздное небо
